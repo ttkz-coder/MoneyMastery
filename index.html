@@ -10267,6 +10267,35 @@ button[class*="bg-[#00F5D4]"],button[class*="bg-[#06D6A0]"]{background:var(--rp-
 .mm3d-legend .mm3d-up{color:#06D6A0}.mm3d-legend .mm3d-down{color:#EF476F}
 @media(prefers-reduced-motion:reduce){.mm3d-icon,.mm3d-glyph,.rp-stat-icon,.modern-brand-mark,#bottom-nav-bar .nav-btn i{transform:none!important}}
 </style>
+<style id="budget-style">
+.budget-today{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin:4px 0 14px}
+.budget-today strong{display:block;font-size:clamp(28px,8vw,38px);line-height:1.15;font-weight:800;color:var(--rp-income);font-variant-numeric:tabular-nums}
+.budget-today strong small{font-size:15px;font-weight:600}
+.budget-today.is-over strong{color:var(--rp-expense)}
+.budget-today span{font-size:13px;color:var(--text-muted)}
+.budget-row{display:block;width:100%;text-align:left;padding:12px 0;border-top:1px solid var(--border-dark);color:var(--text-main)}
+.budget-row:focus-visible{outline:3px solid var(--rp-focus);outline-offset:2px;border-radius:10px}
+.budget-line{display:flex;align-items:center;gap:10px;font-size:14px}
+.budget-line b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.budget-line em{font-style:normal;font-size:12px;font-weight:600;white-space:nowrap;color:var(--rp-income)}
+.budget-sub{display:block;font-size:12px;color:var(--text-muted);margin-top:6px;font-variant-numeric:tabular-nums}
+.budget-track{display:block;height:12px;margin-top:9px;border-radius:99px;background:var(--rp-muted-surface);box-shadow:inset 0 2px 4px rgba(0,0,0,.35),0 1px 0 rgba(255,255,255,.08);overflow:hidden}
+.budget-fill{display:block;height:100%;border-radius:99px;background:linear-gradient(180deg,rgba(255,255,255,.45),rgba(255,255,255,0) 55%),var(--rp-income);box-shadow:inset 0 -3px 4px rgba(0,0,0,.22);transition:width .5s ease}
+[data-level="1"]>.budget-track>.budget-fill{background-color:var(--rp-saving)}[data-level="1"] .budget-line em{color:var(--rp-saving)}
+[data-level="2"]>.budget-track>.budget-fill{background-color:var(--rp-expense)}[data-level="2"] .budget-line em{color:var(--rp-expense)}
+.budget-more>summary{min-height:44px;display:flex;align-items:center;font-size:13px;font-weight:600;color:var(--rp-accent);cursor:pointer}
+.budget-edit{padding:14px 0;border-top:1px solid var(--border-dark)}
+.budget-edit-main{display:flex;align-items:center;gap:10px}
+.budget-edit-main label{flex:1;min-width:0;font-size:14px;font-weight:600;color:var(--text-main);overflow-wrap:anywhere}
+.budget-edit-main input{width:124px;min-height:44px;padding:8px 12px;text-align:right;font-weight:600}
+.budget-edit-meta{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12px;color:var(--text-muted)}
+.budget-edit-meta label{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}
+.budget-edit-meta input{width:18px;height:18px;accent-color:#5c50f2}
+.budget-save{position:sticky;bottom:-24px;margin-top:8px;padding:12px 0 16px;background:var(--card-alt)}
+#budget-fill-average{margin:0 0 14px}
+.budget-save p{display:flex;justify-content:space-between;font-size:14px;font-weight:600;color:var(--text-main);margin-bottom:10px}
+@media(prefers-reduced-motion:reduce){.budget-fill{transition:none}}
+</style>
 </head>
 <body>
     <!-- App Wrapper (Handles Desktop Sidebar vs Mobile Layout) -->
@@ -10422,6 +10451,7 @@ button[class*="bg-[#00F5D4]"],button[class*="bg-[#06D6A0]"]{background:var(--rp-
                         </div>
                     </div>
 
+                    <section id="budget-panel" class="bill-panel" aria-label="งบรายหมวดของรอบบัญชี" hidden></section>
                     <section id="upcoming-bills" class="bill-panel" aria-label="บิลในรอบบัญชี" hidden></section>
 
                     <!-- Widgets Grid Section -->
@@ -10641,6 +10671,10 @@ button[class*="bg-[#00F5D4]"],button[class*="bg-[#06D6A0]"]{background:var(--rp-
                                     <div class="w-12 h-12 bg-[#8338EC] rounded-full border-2 border-[var(--border-dark)] flex items-center justify-center mb-3 shadow-[2px_2px_0px_0px_var(--shadow-color)] transition-transform group-hover:scale-110"><i class="ph-bold ph-stack text-2xl text-white"></i></div>
                                     <h4 class="font-bold text-sm">เพิ่มล่วงหน้า</h4><p class="text-[10px] text-[var(--text-muted)] font-bold uppercase mt-1">ทีละหลายเดือน</p>
                                 </div>
+                                <button type="button" class="retro-card p-4 cursor-pointer hover:bg-[var(--card-bg)] col-span-2 flex items-center justify-center gap-3 text-[var(--text-main)]" id="manage-budget-trigger">
+                                    <span class="w-12 h-12 bg-[#4361EE] rounded-full border-2 border-[var(--border-dark)] flex items-center justify-center shadow-[2px_2px_0px_0px_var(--shadow-color)]"><i class="ph-bold ph-gauge text-2xl text-white"></i></span>
+                                    <span class="text-left"><span class="block font-bold text-sm">งบรายหมวด</span><span class="block text-[10px] text-[var(--text-muted)] font-bold uppercase mt-1">คุมเงินต่อรอบและต่อวัน</span></span>
+                                </button>
                             </div>
                         </div>
 
@@ -11619,7 +11653,7 @@ button[class*="bg-[#00F5D4]"],button[class*="bg-[#06D6A0]"]{background:var(--rp-
             if (saved) showToast(`บันทึกจากสลิปแล้ว ${saved} รายการ`);
             if (!slipReview.items.some(i => i.enabled)) { modalControls['slip-review-modal'].close(); closeSlipReview(); }
             else renderSlipReview();
-            if (saved) await init(true, true);
+            if (saved) { const levelsBefore = budgetLevels(); if (await init(true, true)) announceBudget(levelsBefore); }
         };
 
         (() => {
@@ -11855,6 +11889,7 @@ button[class*="bg-[#00F5D4]"],button[class*="bg-[#06D6A0]"]{background:var(--rp-
             animateValue($('summary-investment-total'), 0, cumulativeInv, 1000);
 
             renderSavingGarden(endDate);
+            renderBudgetPanel();
             renderUpcomingBills();
             renderCalendar(cycleTrans); 
             renderExpenseChart(cycleTrans); 
@@ -12270,7 +12305,7 @@ button[class*="bg-[#00F5D4]"],button[class*="bg-[#06D6A0]"]{background:var(--rp-
             if(confirm(`ต้องการลบหมวดหมู่ '${name}' ใช่หรือไม่?`)) { 
                 ui.loading.classList.remove('hidden');
                 try {
-                    await apiCall('deleteCategory', { name }); 
+                    await apiCall('deleteCategory', { name }); renameBudget(name, '');
                     showToast('ลบหมวดหมู่แล้ว'); 
                     await init(true, true); 
                 } catch(e) { ui.loading.classList.add('hidden'); }
@@ -12287,6 +12322,7 @@ button[class*="bg-[#00F5D4]"],button[class*="bg-[#06D6A0]"]{background:var(--rp-
             try {
                 // ถ้ามี origName แสดงว่าเป็นการอัปเดต ถ้าไม่มีคือการสร้างใหม่
                 await apiCall(origName ? 'updateCategory' : 'addCategory', { originalName: origName, data });
+                if (origName) renameBudget(origName, name);
                 showToast(origName ? 'แก้ไขหมวดหมู่สำเร็จ' : 'เพิ่มหมวดหมู่สำเร็จ'); 
                 await init(true, true);
             } catch(e) { ui.loading.classList.add('hidden'); }
@@ -13222,9 +13258,10 @@ button[class*="bg-[#00F5D4]"],button[class*="bg-[#06D6A0]"]{background:var(--rp-
                 }
                 
                 if (submittedVersion === transactionDraftVersion) modalControls['transaction-modal'].close();
-                const savedVersion=transactionDraftVersion;
+                const savedVersion=transactionDraftVersion,levelsBefore=budgetLevels();
                 // Confirmed writes refresh the garden and bill status.
                 const refreshed=await init(true,true);
+                if(refreshed)announceBudget(levelsBefore);
                 if(refreshed && returnToDay && savedVersion===transactionDraftVersion)window.openDayDetails(returnToDay);
                 if(refreshed && savingGoal)celebrateGoalSaving(savingGoal.GoalName,savingBefore);
             } catch(e) { 
@@ -13481,6 +13518,128 @@ button[class*="bg-[#00F5D4]"],button[class*="bg-[#06D6A0]"]{background:var(--rp-
             } finally {billLinkBusy=false;ui.loading.classList.add('hidden');}
         };
         // End recurring bill helpers
+
+        // ── Category budgets: one amount per billing cycle, kept on this device (the sheet API has no budget action) ──
+        const BUDGET_KEY=CACHE_KEY+':category-budgets-v1';
+        const loadBudgets=()=>{
+            const budgets=new Map();
+            try {
+                for(const [name,b] of JSON.parse(localStorage.getItem(BUDGET_KEY)||'[]'))
+                    if(name && Number(b?.amount)>0) budgets.set(String(name),{amount:Number(b.amount),daily:b.daily!==false});
+            } catch(e) { console.warn('Budgets unreadable',e); }
+            return budgets;
+        };
+        const saveBudgets=budgets=>localStorage.setItem(BUDGET_KEY,JSON.stringify([...budgets]));
+        const renameBudget=(from,to)=>{
+            const budgets=loadBudgets(),b=budgets.get(from);if(!b || from===to)return;
+            budgets.delete(from);if(to)budgets.set(to,b);
+            try { saveBudgets(budgets); } catch(e) { console.warn('Budget rename not saved',e); }
+        };
+        const expenseCategories=()=>state.categories.filter(c=>c.Type==='Expense');
+        const budgetPlan=(budgets,transactions,bills,start,end,today)=>{
+            const spent=new Map(),day=billDayNumber(today),current=day>=billDayNumber(start) && day<billDayNumber(end);
+            let spentToday=0,unbudgeted=0;
+            transactions.forEach(t=>{
+                const date=getLocalDate(t.Date);if(t.Type!=='Expense' || !date || date<start || date>=end)return;
+                const amount=Number(t.Amount)||0,b=budgets.get(t.Category);
+                if(!b){unbudgeted+=amount;return;}
+                spent.set(t.Category,(spent.get(t.Category)||0)+amount);
+                // Linked bills were already set aside below, so paying one does not eat into today's money.
+                if(b.daily && !t.FixedCostID && billDayNumber(date)===day)spentToday+=amount;
+            });
+            const rows=[...budgets].map(([name,b])=>{
+                const used=spent.get(name)||0,percent=used/b.amount*100;
+                return {name,amount:b.amount,daily:b.daily,spent:used,left:b.amount-used,percent,level:used>b.amount?2:b.daily && percent>=80?1:0}; // Paying a lump sum in full is expected, not a warning.
+            }).sort((a,b)=>b.level-a.level || b.daily-a.daily || b.percent-a.percent || b.amount-a.amount);
+            const daily=rows.filter(r=>r.daily);
+            // Money for unpaid bills is not spendable. Bills with a likely match are already counted as spent.
+            const reserved=daily.reduce((sum,r)=>sum+Math.min(Math.max(0,r.left),bills.filter(b=>!b.payment && !b.candidates.length && b.fixed.Category===r.name).reduce((s,b)=>s+Number(b.fixed.Amount),0)),0);
+            const daysLeft=current?billDayNumber(end)-day:0;
+            const pool=daily.reduce((sum,r)=>sum+r.left,0)-reserved; // what is left from now to the end of the cycle
+            const perDay=current?Math.max(0,pool+spentToday)/daysLeft:0;
+            return {rows,current,hasDaily:daily.length>0,reserved,daysLeft,pool,spentToday,perDay,todayLeft:perDay-spentToday,unbudgeted,
+                total:rows.reduce((s,r)=>s+r.amount,0),spent:rows.reduce((s,r)=>s+r.spent,0)};
+        };
+        const getBudgetPlan=(anchor=state.currentDate)=>{
+            const names=new Set(expenseCategories().map(c=>c.Name)),budgets=new Map([...loadBudgets()].filter(([name])=>names.has(name)));
+            const {startDate,endDate}=getDateRange(anchor);
+            return budgetPlan(budgets,state.allTransactions,billOccurrences(state.fixedCosts,state.allTransactions,startDate,endDate),startDate,endDate,new Date());
+        };
+        const budgetStatus=r=>r.level===2?'เกิน '+formatMoney(-r.left)+' ฿':r.left===0?'ครบงบพอดี':'เหลือ '+formatMoney(r.left)+' ฿';
+        const budgetRowHTML=r=>{
+            const cat=expenseCategories().find(c=>c.Name===r.name);
+            return `<button type="button" class="budget-row" data-level="${r.level}" onclick="showBudgetCategory('${escAttr(r.name)}')"><span class="budget-line"><span class="mm3d-icon mm3d-icon-sm" data-type="Expense" aria-hidden="true"><span class="mm3d-glyph">${escapeHtml(cat?.Emoji||'💸')}</span></span><b>${escapeHtml(r.name)}</b><em>${budgetStatus(r)}</em></span><span class="budget-track" aria-hidden="true"><span class="budget-fill" style="width:${Math.min(100,r.percent)}%"></span></span><span class="budget-sub">ใช้ไป ${formatMoney(r.spent)} จาก ${formatMoney(r.amount)} ฿ · ${r.percent.toFixed(0)}%</span></button>`;
+        };
+        const budgetTodayHTML=p=>{
+            if(!p.current || !p.hasDaily)return '';
+            const days='เหลืออีก '+p.daysLeft+' วันในรอบนี้'+(p.reserved?' · กันไว้จ่ายบิล '+formatMoney(p.reserved)+' ฿':'');
+            const box=(label,value,note,over)=>`<div class="budget-today ${over?'is-over':''}"><div><span>${label}</span><strong>${formatMoney(value)} <small>บาท</small></strong><span>${note}</span></div></div>`;
+            if(p.pool<=0)return box(p.pool<0?'งบใช้จ่ายรายวันเกินไปแล้ว':'งบใช้จ่ายรายวันหมดพอดี',-p.pool,days+' · โหมดมาม่าเริ่มได้',true);
+            if(p.todayLeft<0)return box('วันนี้ใช้เกินไป',-p.todayLeft,p.daysLeft>1?'พรุ่งนี้เหลือใช้วันละ '+formatMoney(p.pool/(p.daysLeft-1))+' ฿ · '+days:days,true);
+            return box('วันนี้ใช้ได้อีก',p.todayLeft,'งบวันละ '+formatMoney(p.perDay)+' ฿ · '+days,false);
+        };
+        const renderBudgetPanel=()=>{
+            const panel=$('budget-panel');if(!panel)return;
+            panel.hidden=!expenseCategories().length;if(panel.hidden){panel.innerHTML='';return;}
+            const p=getBudgetPlan();
+            if(!p.rows.length){
+                panel.innerHTML='<div class="bill-heading"><div><h2>งบรายหมวด</h2><p>ตั้งงบไว้ แล้วแอปจะบอกว่าวันนี้ใช้ได้อีกกี่บาท</p></div><button type="button" class="bill-button bill-secondary" onclick="openBudgetEditor()">ตั้งงบ</button></div>';
+                return;
+            }
+            const shown=p.rows.slice(0,4),rest=p.rows.slice(4),wasOpen=panel.querySelector('.budget-more')?.open;
+            panel.innerHTML=`<div class="bill-heading"><div><h2>งบรายหมวด</h2><p>ใช้ไป ${formatMoney(p.spent)} จาก ${formatMoney(p.total)} ฿${p.current?'':' · เทียบกับงบที่ตั้งไว้ตอนนี้'}</p></div><button type="button" class="bill-button bill-secondary" onclick="openBudgetEditor()">แก้งบ</button></div>${budgetTodayHTML(p)}${shown.map(budgetRowHTML).join('')}${rest.length?`<details class="budget-more" ${wasOpen?'open':''}><summary>ดูอีก ${rest.length} หมวด</summary>${rest.map(budgetRowHTML).join('')}</details>`:''}${p.unbudgeted?`<p class="bill-note">ใช้ในหมวดที่ยังไม่ตั้งงบอีก ${formatMoney(p.unbudgeted)} ฿</p>`:''}`;
+        };
+        window.showBudgetCategory=name=>{
+            const r=getBudgetPlan().rows.find(r=>r.name===name),{startDate,endDate}=getDateRange(state.currentDate);if(!r)return;
+            const trans=state.allTransactions.filter(t=>{const d=getLocalDate(t.Date);return t.Type==='Expense' && t.Category===name && d>=startDate && d<endDate;}).sort((a,b)=>getLocalDate(b.Date)-getLocalDate(a.Date));
+            setText('summary-details-modal-title',name);
+            $('summary-details-list').innerHTML=`<div data-level="${r.level}"><span class="budget-line"><b>${budgetStatus(r)}</b><em>${r.percent.toFixed(0)}%</em></span><span class="budget-track" aria-hidden="true"><span class="budget-fill" style="width:${Math.min(100,r.percent)}%"></span></span><p class="bill-note">ใช้ไป ${formatMoney(r.spent)} จาก ${formatMoney(r.amount)} ฿</p></div>`+renderModalTransactionList(trans,colors.expense);
+            modalControls['summary-details-modal'].open();
+        };
+        // Average of up to three finished cycles, skipping cycles from before the user started recording.
+        const budgetHistory=()=>{
+            const now=getInitialCycleDate(getCutoffDay()),stats=new Map();let cycles=0;
+            for(let k=1;k<=3;k++){
+                const {startDate,endDate}=getDateRange(new Date(now.getFullYear(),now.getMonth()-k,1));
+                const rows=state.allTransactions.filter(t=>{const d=getLocalDate(t.Date);return d>=startDate && d<endDate;});
+                if(!rows.length)continue;cycles++;
+                rows.filter(t=>t.Type==='Expense').forEach(t=>{const s=stats.get(t.Category)||{sum:0,count:0};s.sum+=Number(t.Amount);s.count++;stats.set(t.Category,s);});
+            }
+            return {cycles,get:name=>{const s=stats.get(name);return s?{average:s.sum/cycles,perCycle:s.count/cycles}:{average:0,perCycle:0};}};
+        };
+        window.openBudgetEditor=()=>{
+            const budgets=loadBudgets(),history=budgetHistory();
+            const rows=expenseCategories().map(c=>({c,b:budgets.get(c.Name),h:history.get(c.Name)})).sort((x,y)=>(y.b?.amount||y.h.average)-(x.b?.amount||x.h.average));
+            if(!rows.length)return showToast('ยังไม่มีหมวดรายจ่าย เพิ่มได้ที่ การตั้งค่า → หมวดหมู่','info');
+            // Paid about once a cycle (rent, tuition) or tied to a bill: not everyday money unless the user says so.
+            const lumpSum=({c,h})=>state.fixedCosts.some(f=>f.Category===c.Name) || (h.perCycle>0 && h.perCycle<=1);
+            setText('summary-details-modal-title','งบรายหมวด');
+            $('summary-details-list').innerHTML=`<form id="budget-form" novalidate><p class="bill-note">งบต่อ 1 รอบบัญชี เว้นว่างไว้ถ้าไม่ต้องการคุมหมวดนั้น<br>ปิด “ใช้รายวัน” สำหรับก้อนใหญ่ที่จ่ายครั้งเดียว เช่น ผ่อนบ้าน ค่าเทอม</p>${history.cycles?`<button type="button" id="budget-fill-average" class="bill-button bill-full">เติมช่องว่างด้วยค่าเฉลี่ย ${history.cycles} รอบก่อน</button>`:''}${rows.map(({c,b,h},i)=>`<div class="budget-edit" data-name="${escapeHtml(c.Name)}" data-average="${Math.ceil(h.average/100)*100}"><div class="budget-edit-main"><span class="mm3d-icon mm3d-icon-sm" data-type="Expense" aria-hidden="true"><span class="mm3d-glyph">${escapeHtml(c.Emoji||'💸')}</span></span><label for="budget-amount-${i}">${escapeHtml(c.Name)}</label><input type="number" inputmode="decimal" min="0" step="any" id="budget-amount-${i}" class="retro-input" placeholder="ไม่ตั้งงบ" value="${b?b.amount:''}"></div><div class="budget-edit-meta"><span>${h.average?'เคยใช้เฉลี่ย '+formatMoney(h.average)+' ฿':'ยังไม่มีประวัติการใช้'}</span><label><input type="checkbox" ${(b?b.daily:!lumpSum({c,h}))?'checked':''}>ใช้รายวัน</label></div></div>`).join('')}<div class="budget-save"><p><span>รวมงบต่อรอบ</span><span id="budget-total"></span></p><button type="submit" class="bill-button bill-primary bill-full">บันทึกงบ</button></div></form>`;
+            const form=$('budget-form'),inputs=[...form.querySelectorAll('.budget-edit-main input')];
+            const total=()=>setText('budget-total',formatMoney(inputs.reduce((s,i)=>s+Math.max(0,Number(i.value)||0),0))+' ฿');
+            form.addEventListener('input',total);total();
+            $('budget-fill-average')?.addEventListener('click',()=>{
+                inputs.forEach(i=>{const average=Number(i.closest('.budget-edit').dataset.average);if(!i.value && average>0)i.value=average;});total();
+            });
+            form.addEventListener('submit',e=>{
+                e.preventDefault();
+                const bad=inputs.find(i=>i.validity.badInput || Number(i.value)<0);
+                if(bad){bad.focus();return showToast('งบต้องเป็นตัวเลขตั้งแต่ 0 ขึ้นไป','error');}
+                const next=new Map();
+                form.querySelectorAll('.budget-edit').forEach(row=>{const amount=Number(row.querySelector('.budget-edit-main input').value);if(amount>0)next.set(row.dataset.name,{amount,daily:row.querySelector('[type=checkbox]').checked});});
+                try { saveBudgets(next); } catch(error) { return showToast('บันทึกงบในเครื่องนี้ไม่ได้ พื้นที่เก็บข้อมูลอาจเต็มหรือถูกปิดไว้','error'); }
+                modalControls['summary-details-modal'].close();routeToActivePage();showToast(next.size?'บันทึกงบแล้ว '+next.size+' หมวด':'ล้างงบทั้งหมดแล้ว');
+            });
+            modalControls['summary-details-modal'].open();
+        };
+        $('manage-budget-trigger').addEventListener('click',()=>window.openBudgetEditor());
+        // Warn once when a save pushes a category of the running cycle past 80% or 100%.
+        const budgetLevels=()=>new Map(getBudgetPlan(getInitialCycleDate(getCutoffDay())).rows.map(r=>[r.name,r]));
+        const announceBudget=before=>{
+            const crossed=[...budgetLevels().values()].filter(r=>before.has(r.name) && r.level>before.get(r.name).level).sort((a,b)=>b.level-a.level || b.percent-a.percent)[0];
+            if(crossed)showToast(crossed.level===2?`งบ “${crossed.name}” แตกแล้ว เกินไป ${formatMoney(-crossed.left)} บาท`:`งบ “${crossed.name}” ใช้ไป ${crossed.percent.toFixed(0)}% แล้ว เหลือ ${formatMoney(crossed.left)} บาท`,crossed.level===2?'error':'info',5000);
+        };
+        // End category budgets
 
         const celebrateGoalSaving=(goalName,beforePercent)=>{
             const goal=state.goals.find(g=>g.GoalName===goalName);if(!goal)return;
