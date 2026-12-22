@@ -10268,6 +10268,19 @@ button[class*="bg-[#00F5D4]"],button[class*="bg-[#06D6A0]"]{background:var(--rp-
 .mm3d-legend .mm3d-up{color:#06D6A0}.mm3d-legend .mm3d-down{color:#EF476F}
 @media(prefers-reduced-motion:reduce){.mm3d-icon,.mm3d-glyph,.rp-stat-icon,.modern-brand-mark,#bottom-nav-bar .nav-btn i{transform:none!important}}
 </style>
+<style id="reserve-card-style">
+#dashboard-page #summary-card-freecashflow{background-color:var(--card-bg)}
+.rp-stat-reserve{background:#0284c7}
+#summary-free-cash-flow-cumulative{color:var(--rp-reserve)!important}
+.reserve-note{font-size:12px;color:var(--text-muted);margin-top:2px;font-variant-numeric:tabular-nums}
+@media(min-width:1101px){#dashboard-page .modern-summary{grid-template-columns:repeat(5,minmax(0,1fr))!important}}
+/* Fifth card on a two-column grid: one full-width row instead of a lonely half. */
+@media(max-width:1100px){
+ #dashboard-page .modern-summary>#summary-card-freecashflow{grid-column:1/-1!important;display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:center;align-items:center;column-gap:12px;min-height:92px!important}
+ #dashboard-page .modern-summary>#summary-card-freecashflow>p:first-child{grid-row:1/3;flex-direction:row;align-items:center;gap:12px;margin:0}
+ #summary-free-cash-flow-cumulative,.reserve-note{text-align:right}
+}
+</style>
 <style id="budget-style">
 .budget-today{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin:4px 0 14px}
 .budget-today strong{display:block;font-size:clamp(28px,8vw,38px);line-height:1.15;font-weight:800;color:var(--rp-income);font-variant-numeric:tabular-nums}
@@ -10450,6 +10463,12 @@ button[class*="bg-[#00F5D4]"],button[class*="bg-[#06D6A0]"]{background:var(--rp-
                             <p class="text-xs font-bold text-[#8338EC] mb-1 flex items-center gap-1"><span class="rp-stat-icon rp-stat-investment" aria-hidden="true"><i class="ph-bold ph-trend-up"></i></span> ลงทุนเดือนนี้</p>
                             <p id="summary-investment-monthly" class="font-black text-lg md:text-xl text-[#8338EC] font-mono-num drop-shadow-[1px_1px_0_var(--shadow-color)]">0.00</p>
                         </div>
+
+                        <div id="summary-card-freecashflow" data-summary-type="FreeCashFlow" class="retro-card p-3 lg:p-4 cursor-pointer bg-retro-fcf border-retro-border hover:scale-[1.02] active:scale-[0.98]">
+                            <p class="text-xs font-bold text-[#118AB2] mb-1 flex items-center gap-1"><span class="rp-stat-icon rp-stat-reserve" aria-hidden="true"><i class="ph-bold ph-vault"></i></span> ทุนสำรองสะสม</p>
+                            <p id="summary-free-cash-flow-cumulative" class="font-black text-lg md:text-xl text-[#118AB2] font-mono-num drop-shadow-[1px_1px_0_var(--shadow-color)]">0.00</p>
+                            <p id="reserve-cycle-note" class="reserve-note"></p>
+                        </div>
                     </div>
 
                     <section id="budget-panel" class="bill-panel" aria-label="งบรายหมวดของรอบบัญชี" hidden></section>
@@ -10467,10 +10486,6 @@ button[class*="bg-[#00F5D4]"],button[class*="bg-[#06D6A0]"]{background:var(--rp-
                                 <div id="summary-card-investment-cumulative" class="retro-card p-3 cursor-pointer bg-[#2D00F7] text-white border-[var(--border-dark)] col-span-2">
                                     <p class="text-xs font-bold text-white mb-1">รวมทั้งหมด</p>
                                     <p id="summary-investment-total" class="font-black text-2xl text-[#FFD166] font-mono-num drop-shadow-[1px_1px_0_#000]">0.00</p>
-                                </div>
-                                <div id="summary-card-freecashflow" data-summary-type="FreeCashFlow" class="retro-card p-3 cursor-pointer bg-retro-fcf border-[var(--border-dark)] col-span-2 flex justify-between items-center">
-                                    <p class="text-xs font-bold text-[#118AB2]">ทุนสำรองสะสม</p>
-                                    <p id="summary-free-cash-flow-cumulative" class="font-black text-lg text-[#118AB2] font-mono-num drop-shadow-[1px_1px_0_var(--shadow-color)]">0.00</p>
                                 </div>
                             </div>
                             <div id="investment-portfolio-list" class="flex-1 space-y-2 overflow-y-auto pr-1 max-h-[250px] md:max-h-[300px]"></div>
@@ -11883,7 +11898,7 @@ button[class*="bg-[#00F5D4]"],button[class*="bg-[#06D6A0]"]{background:var(--rp-
             animateValue($('summary-expense'), 0, summary.Expense, 800);
             animateValue($('summary-saving'), 0, summary.Saving, 800);
             animateValue($('summary-investment-monthly'), 0, summary.Investment, 800);
-            animateValue($('summary-free-cash-flow-monthly'), 0, summary.FreeCashFlow, 800);
+            setText('reserve-cycle-note', 'รอบนี้ ' + (summary.FreeCashFlow > 0 ? '+' : '') + formatMoney(summary.FreeCashFlow));
             
             const cumulativeFCF = state.allTransactions.filter(t => t.Type === 'FreeCashFlow' && getLocalDate(t.Date) < endDate).reduce((s, t) => t.IsDeduct ? s - parseFloat(t.Amount) : s + parseFloat(t.Amount), 0);
             animateValue($('summary-free-cash-flow-cumulative'), 0, cumulativeFCF, 1000);
@@ -12150,7 +12165,16 @@ button[class*="bg-[#00F5D4]"],button[class*="bg-[#06D6A0]"]{background:var(--rp-
             }
         }, {passive: true});
 
-        ['Income', 'Expense', 'Saving', 'Investment', 'FreeCashFlow'].forEach(type => {
+        // The reserve card shows a running total, so it lists every entry up to the end of this cycle.
+        $('summary-card-freecashflow').addEventListener('click', () => {
+            const { endDate } = getDateRange(state.currentDate);
+            const trans = state.allTransactions.filter(t => t.Type === 'FreeCashFlow' && getLocalDate(t.Date) && getLocalDate(t.Date) < endDate).sort((a, b) => getLocalDate(b.Date) - getLocalDate(a.Date));
+            setText('summary-details-modal-title', 'ทุนสำรองสะสม');
+            $('summary-details-list').innerHTML = renderModalTransactionList(trans, colors.fcf);
+            modalControls['summary-details-modal'].open();
+        });
+
+        ['Income', 'Expense', 'Saving', 'Investment'].forEach(type => {
             const card = $(`summary-card-${type.toLowerCase()}`);
             if(card) card.addEventListener('click', () => {
                 const { startDate, endDate } = getDateRange(state.currentDate);
