@@ -18,7 +18,6 @@ const compact = n => {
 };
 const escapeHTML = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-const PALETTE = ['#7c6cff', '#ff5d8f', '#ffc857', '#2ec4b6', '#4d9bff', '#c77dff', '#ff8a5b', '#5ee0a0'];
 const TYPE_COLORS = { Income: '#06D6A0', Expense: '#EF476F', Saving: '#FFD166', Investment: '#8338EC', FreeCashFlow: '#118AB2', Remain: '#7dd3fc' };
 
 function supportsWebGL() {
@@ -392,9 +391,6 @@ function initHeroCoin() {
     return view;
 }
 
-/* ---------------------------------------------------------------- */
-/* 3. Expense city: categories as towers on a glass platform         */
-/* ---------------------------------------------------------------- */
 function sectionShell({ id, eyebrow, title, subtitle, hint }) {
     const sec = document.createElement('section');
     sec.id = id;
@@ -409,133 +405,8 @@ function sectionShell({ id, eyebrow, title, subtitle, hint }) {
     return sec;
 }
 
-function initCity() {
-    const page = document.getElementById('dashboard-page');
-    const anchor = page?.querySelector('#upcoming-bills') || page?.querySelector('.modern-widgets');
-    if (!anchor) return null;
-    const sec = sectionShell({ id: 'mm3d-city', eyebrow: '3D SPENDING CITY', title: 'เมืองรายจ่ายของรอบนี้', subtitle: 'ตึกยิ่งสูง ยิ่งกินเงินเยอะ — หมวดไหนเป็นตึกระฟ้า ก็รู้แล้วนะว่าเงินไปไหน', hint: 'ลากเพื่อหมุน' });
-    anchor.before(sec);
-    const stage = sec.querySelector('.mm3d-stage');
-    const empty = sec.querySelector('.mm3d-empty');
-    const legend = sec.querySelector('.mm3d-legend');
-    const view = new View(stage, { fov: 38 });
-    const env = view.env;
-    const { scene, camera } = view;
-    // Pull the camera back on narrow stages so the whole platform stays in frame.
-    view.onResize = (w, h) => {
-        // Visible width at distance d is ~0.69·d·aspect for this fov; keep ~14 units (the platform) in view.
-        const d = Math.max(15, 14 / (0.69 * (w / h)));
-        camera.position.set(0, d * 0.52, d);
-        camera.lookAt(0, 1.6, 0);
-    };
-    view.resize();
-    scene.add(new THREE.HemisphereLight(0xc7d2ff, 0x1a1033, 1.1));
-    const sun = new THREE.DirectionalLight(0xffffff, 2); sun.position.set(5, 10, 6); scene.add(sun);
-
-    const world = new THREE.Group();
-    scene.add(world);
-    const platform = new THREE.Mesh(new THREE.CylinderGeometry(6.4, 6.8, 0.45, 72), new THREE.MeshPhysicalMaterial({ color: 0x23244a, metalness: 0.4, roughness: 0.25, clearcoat: 1, envMap: env, envMapIntensity: 0.7 }));
-    platform.position.y = -0.25;
-    world.add(platform);
-    themeFloor(view, platform);
-    const grid = new THREE.PolarGridHelper(6.2, 12, 6, 72, 0x6d6bff, 0x3b3a78);
-    grid.position.y = 0.0;
-    grid.material.transparent = true; grid.material.opacity = 0.45;
-    world.add(grid);
-    const glow = new THREE.Mesh(new THREE.TorusGeometry(6.6, 0.05, 8, 140), new THREE.MeshBasicMaterial({ color: 0x8b7bff }));
-    glow.rotation.x = Math.PI / 2; glow.position.y = -0.02;
-    world.add(glow);
-
-    const labels = labelLayer(stage);
-    const orbit = attachOrbit(view, world, { yaw: -0.35, pitch: 0.4 });
-    let towers = [];
-    let sig = '';
-
-    const raycaster = new THREE.Raycaster();
-    const ndc = new THREE.Vector2(9, 9);
-    let hovered = null;
-    view.canvas.addEventListener('pointermove', e => {
-        const r = view.canvas.getBoundingClientRect();
-        ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
-        view.kick();
-    });
-    view.canvas.addEventListener('pointerleave', () => ndc.set(9, 9));
-
-    const build = rows => {
-        towers.forEach(t => { world.remove(t); t.traverse(o => { o.geometry?.dispose(); o.material?.dispose?.(); }); });
-        towers = [];
-        const max = Math.max(...rows.map(r => r.value), 1);
-        const n = rows.length;
-        const radius = n <= 1 ? 0 : n <= 4 ? 2.6 : 3.6;
-        rows.forEach((row, i) => {
-            const color = new THREE.Color(PALETTE[i % PALETTE.length]);
-            // sqrt keeps small categories readable next to a dominant one; labels carry exact amounts.
-            const h = 0.4 + Math.sqrt(row.value / max) * 5;
-            const w = n > 6 ? 0.95 : 1.2;
-            const g = new THREE.Group();
-            const ang = (i / Math.max(n, 1)) * Math.PI * 2 + Math.PI / 2;
-            g.position.set(Math.cos(ang) * radius, 0, Math.sin(ang) * radius);
-            const body = new THREE.Mesh(new THREE.BoxGeometry(w, 1, w), new THREE.MeshPhysicalMaterial({
-                color, metalness: 0.2, roughness: 0.2, clearcoat: 1, envMap: env, envMapIntensity: 1, transparent: true, opacity: 0.92, emissive: color, emissiveIntensity: 0.12
-            }));
-            body.position.y = 0.5;
-            const edges = new THREE.LineSegments(new THREE.EdgesGeometry(body.geometry), new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.35 }));
-            body.add(edges);
-            // Window strips give the towers a skyline feel.
-            const cap = new THREE.Mesh(new THREE.BoxGeometry(w * 1.06, 0.08, w * 1.06), new THREE.MeshBasicMaterial({ color }));
-            const top = new THREE.Object3D();
-            g.add(body, cap, top);
-            g.userData = { h, grow: 0, delay: i * 0.08, body, cap, top, row, color };
-            world.add(g);
-            towers.push(g);
-        });
-        labels.set(towers.map(t => ({ anchor: t.userData.top, html: `<b>${escapeHTML(t.userData.row.name)}</b><span>${compact(t.userData.row.value)}</span>` })));
-        legend.innerHTML = rows.map((r, i) => `<span><i style="background:${PALETTE[i % PALETTE.length]}"></i>${escapeHTML(r.name)} <b>${money(r.value)}</b> <em>${r.share.toFixed(1)}%</em></span>`).join('');
-    };
-
-    view.update = ({ cycleTrans }) => {
-        const by = new Map();
-        for (const t of cycleTrans) if (t.Type === 'Expense') by.set(t.Category || 'อื่นๆ', (by.get(t.Category || 'อื่นๆ') || 0) + (parseFloat(t.Amount) || 0));
-        let rows = [...by.entries()].map(([name, value]) => ({ name, value })).filter(r => r.value > 0).sort((a, b) => b.value - a.value);
-        const total = rows.reduce((s, r) => s + r.value, 0);
-        if (rows.length > 8) {
-            const rest = rows.slice(7).reduce((s, r) => s + r.value, 0);
-            rows = [...rows.slice(0, 7), { name: 'อื่นๆ', value: rest }];
-        }
-        rows.forEach(r => { r.share = total ? (r.value / total) * 100 : 0; });
-        const next = JSON.stringify(rows.map(r => [r.name, Math.round(r.value)]));
-        if (next === sig) return;
-        sig = next;
-        empty.hidden = rows.length > 0;
-        empty.textContent = 'รอบนี้ยังไม่มีรายจ่าย เมืองเลยยังเป็นที่ดินเปล่า 🏜️ (เก่งมาก หรือยังไม่ได้จดกันแน่?)';
-        build(rows);
-        view.kick();
-    };
-
-    view.tick = (dt, t) => {
-        orbit(dt);
-        glow.material.color.setHSL(0.7 + Math.sin(t * 0.5) * 0.05, 0.9, 0.65);
-        raycaster.setFromCamera(ndc, camera);
-        const hit = raycaster.intersectObjects(towers.map(x => x.userData.body), false)[0];
-        hovered = hit ? towers.find(x => x.userData.body === hit.object) : null;
-        for (const tw of towers) {
-            const u = tw.userData;
-            u.grow = Math.min(1, u.grow + dt * 0.9);
-            const k = ease(clamp((u.grow - u.delay) / (1 - u.delay), 0, 1));
-            const h = Math.max(0.001, u.h * k);
-            u.body.scale.y = h; u.body.position.y = h / 2;
-            u.cap.position.y = h + 0.04;
-            u.top.position.y = h + 0.25;
-            const target = tw === hovered ? 0.55 : 0.12;
-            u.body.material.emissiveIntensity += (target - u.body.material.emissiveIntensity) * 0.15;
-        }
-        labels.update(camera, view.size.w, view.size.h);
-    };
-    return view;
-}
-
 /* ---------------------------------------------------------------- */
-/* 4. Analytics timeline: last six billing cycles as 3D bar rows      */
+/* 3. Analytics timeline: last six billing cycles as 3D bar rows      */
 /* ---------------------------------------------------------------- */
 function initTimeline() {
     const page = document.getElementById('analytics-page');
@@ -642,7 +513,7 @@ function initTimeline() {
 }
 
 /* ---------------------------------------------------------------- */
-/* 5. Transactions page: income / expense / saving as coin stacks     */
+/* 4. Transactions page: income / expense / saving as coin stacks     */
 /* ---------------------------------------------------------------- */
 function initCoinStacks() {
     const list = document.getElementById('transactions-list');
@@ -751,7 +622,7 @@ function initCoinStacks() {
 }
 
 /* ---------------------------------------------------------------- */
-/* 6. Pointer tilt for summary cards (desktop only)                  */
+/* 5. Pointer tilt for summary cards (desktop only)                  */
 /* ---------------------------------------------------------------- */
 function initTilt() {
     if (!finePointer.matches || reduceMotion.matches) return;
@@ -795,7 +666,7 @@ function main() {
     if (!supportsWebGL()) { root.classList.add('mm3d-off'); return; }
     root.classList.add('mm3d-on');
     const views = {};
-    for (const [name, init] of [['bg', initBackground], ['hero', initHeroCoin], ['city', initCity], ['timeline', initTimeline], ['stacks', initCoinStacks]]) {
+    for (const [name, init] of [['bg', initBackground], ['hero', initHeroCoin], ['timeline', initTimeline], ['stacks', initCoinStacks]]) {
         try { views[name] = init(); } catch (e) { console.warn('[mm3d] ' + name + ' disabled', e); document.getElementById('mm3d-' + name)?.remove(); }
     }
     const apply = detail => {
@@ -803,7 +674,6 @@ function main() {
         if (detail.page === 'dashboard-page') {
             const s = summarize(detail.cycleTrans || []);
             views.hero?.update?.(s);
-            views.city?.update?.(detail);
         } else if (detail.page === 'analytics-page') {
             views.timeline?.update?.(detail);
         } else if (detail.page === 'transactions-page') {
