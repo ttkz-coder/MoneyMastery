@@ -73,6 +73,12 @@ function coinFaceTexture(symbol = '฿', tint = '#f5c451') {
 function makeCoin(env, { radius = 1, depth = 0.16, tint = '#f5c451', symbol = '฿' } = {}) {
     const geo = new THREE.CylinderGeometry(radius, radius, depth, 64, 1);
     geo.rotateX(Math.PI / 2); // face the camera
+    // Cylinder caps are mapped a quarter turn off; remap so the symbol is upright on both faces.
+    const { position, normal, uv } = geo.attributes;
+    for (let i = 0; i < uv.count; i++) {
+        const nz = normal.getZ(i);
+        if (Math.abs(nz) > 0.5) uv.setXY(i, 0.5 + Math.sign(nz) * position.getX(i) / (2 * radius), 0.5 + position.getY(i) / (2 * radius));
+    }
     const face = coinFaceTexture(symbol, tint);
     const side = new THREE.MeshStandardMaterial({ color: tint, metalness: 1, roughness: 0.28, envMap: env });
     const cap = new THREE.MeshStandardMaterial({ map: face, metalness: 0.85, roughness: 0.3, envMap: env });
@@ -398,7 +404,7 @@ function sectionShell({ id, eyebrow, title, subtitle, hint }) {
     sec.innerHTML = `
         <div class="mm3d-head">
             <div><span class="mm3d-eyebrow">${eyebrow}</span><h3>${title}</h3><p>${subtitle}</p></div>
-            <span class="mm3d-hint"><i class="ph-bold ph-hand-grabbing"></i> ${hint}</span>
+            <span class="mm3d-hint"><i class="i3d i3d-pointer" aria-hidden="true"></i> ${hint}</span>
         </div>
         <div class="mm3d-stage"><div class="mm3d-empty" hidden></div></div>
         <div class="mm3d-legend"></div>`;
