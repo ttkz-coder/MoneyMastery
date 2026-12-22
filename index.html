@@ -10256,6 +10256,12 @@ button[class*="bg-[#00F5D4]"],button[class*="bg-[#06D6A0]"]{background:var(--rp-
 #select-transactions-btn,#voice-add-btn,#scan-receipt-btn{box-shadow:inset 0 2px 1px rgba(255,255,255,.35),0 4px 0 rgba(0,0,0,.35),0 10px 16px -6px rgba(0,0,0,.45)!important;transition:transform .12s,box-shadow .12s!important}
 #select-transactions-btn:active,#voice-add-btn:active,#scan-receipt-btn:active{transform:translateY(4px)!important;box-shadow:inset 0 2px 1px rgba(255,255,255,.35),0 0 0 rgba(0,0,0,.35),0 4px 8px -4px rgba(0,0,0,.45)!important}
 :root:not(.dark) #transactions-list .tx-day-card{box-shadow:0 14px 30px -16px rgba(60,70,160,.35)}
+/* Quick-add keycaps in the calendar day popup. */
+.day-add-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:14px 16px 16px;flex-shrink:0;border-bottom:1px solid var(--border-dark)}
+.day-add-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;min-height:84px;padding:12px 6px 10px;border-radius:16px;background:var(--card-alt);color:var(--text-main);font-size:14px;font-weight:600;box-shadow:inset 0 2px 1px rgba(255,255,255,.25),0 4px 0 rgba(0,0,0,.28),0 10px 16px -8px rgba(0,0,0,.45);transition:transform .12s,box-shadow .12s}
+.day-add-btn .mm3d-icon{color:#fff}
+.day-add-btn:active{transform:translateY(4px);box-shadow:inset 0 2px 1px rgba(255,255,255,.25),0 0 0 rgba(0,0,0,.28),0 4px 8px -4px rgba(0,0,0,.45)}
+.day-add-btn:focus-visible{outline:3px solid var(--rp-accent,#6366f1);outline-offset:3px}
 .mm3d-panel-compact .mm3d-stage{height:clamp(220px,30vw,300px)}
 .mm3d-panel-compact{margin-bottom:20px!important}
 .mm3d-legend .mm3d-up{color:#06D6A0}.mm3d-legend .mm3d-down{color:#EF476F}
@@ -10692,7 +10698,7 @@ button[class*="bg-[#00F5D4]"],button[class*="bg-[#06D6A0]"]{background:var(--rp-
                         <label class="text-xs font-bold text-retro-muted ml-1 uppercase">จำนวนเงิน</label>
                         <div class="relative mt-1">
                             <span class="absolute left-4 top-1/2 -translate-y-1/2 text-retro-muted font-bold text-lg">฿</span>
-                            <input type="number" id="transaction-amount" class="retro-input w-full p-4 pl-10 text-2xl font-black font-mono-num" placeholder="0.00" required inputmode="decimal">
+                            <input type="number" id="transaction-amount" class="retro-input w-full p-4 pl-10 text-2xl font-black font-mono-num" placeholder="0.00" step="any" required inputmode="decimal">
                         </div>
                     </div>
                     <div><label class="text-xs font-bold text-retro-muted ml-1 uppercase">หมวดหมู่</label><select id="transaction-category" class="retro-input w-full p-3 mt-1 font-bold"></select></div>
@@ -10774,6 +10780,11 @@ button[class*="bg-[#00F5D4]"],button[class*="bg-[#06D6A0]"]{background:var(--rp-
             <div class="w-full p-5 pb-3 shrink-0 border-b-2 border-retro-border bg-[var(--bg-base)] rounded-t-xl z-10 flex justify-between items-center">
                 <h3 id="day-details-modal-title" class="font-black text-xl text-retro-text flex-1 text-center pl-8"></h3>
                 <button class="modal-cancel-btn text-[var(--text-muted)] hover:text-[var(--text-main)]"><i class="ph-bold ph-x text-2xl"></i></button>
+            </div>
+            <div id="day-add-actions" class="day-add-actions" role="group" aria-label="เพิ่มรายการในวันที่เลือก">
+                <button type="button" class="day-add-btn" data-type="Income" aria-label="เพิ่มรายรับในวันที่เลือก"><span class="mm3d-icon mm3d-icon-sm" data-type="Income" aria-hidden="true"><i class="ph-bold ph-arrow-down-left mm3d-glyph"></i></span><span>รายรับ</span></button>
+                <button type="button" class="day-add-btn" data-type="Expense" aria-label="เพิ่มรายจ่ายในวันที่เลือก"><span class="mm3d-icon mm3d-icon-sm" data-type="Expense" aria-hidden="true"><i class="ph-bold ph-arrow-up-right mm3d-glyph"></i></span><span>รายจ่าย</span></button>
+                <button type="button" class="day-add-btn" data-type="Investment" aria-label="เพิ่มลงทุนในวันที่เลือก"><span class="mm3d-icon mm3d-icon-sm" data-type="Investment" aria-hidden="true"><i class="ph-bold ph-chart-line-up mm3d-glyph"></i></span><span>ลงทุน</span></button>
             </div>
             <div id="day-details-list" class="scroll-area space-y-2 pt-4 bg-[var(--card-alt)] flex-1"></div>
         </div>
@@ -12129,9 +12140,11 @@ button[class*="bg-[#00F5D4]"],button[class*="bg-[#06D6A0]"]{background:var(--rp-
              modalControls['summary-details-modal'].open();
         });
 
+        let selectedCalendarDay = '';
         window.openDayDetails = (dateStr) => {
             // FIX 8: ใช้ getLocalDate แทน new Date() ตรงๆ ป้องกันวันคลาดเคลื่อนจาก timezone
             const d = getLocalDate(dateStr) || new Date(dateStr);
+            selectedCalendarDay = formatDateToInput(d);
             const trans = state.allTransactions.filter(t => { const td = getLocalDate(t.Date); return td && td.toDateString() === d.toDateString(); });
             setText('day-details-modal-title', d.toLocaleDateString('th-TH', {weekday:'short', day:'numeric', month:'short', year:'numeric'}));
             const colorMap = { 'Income': colors.income, 'Expense': colors.expense, 'Saving': colors.saving, 'Investment': colors.investment, 'FreeCashFlow': colors.fcf };
@@ -12141,6 +12154,12 @@ button[class*="bg-[#00F5D4]"],button[class*="bg-[#06D6A0]"]{background:var(--rp-
             }).join('') : '<p class="text-center font-bold text-[var(--text-muted)] py-4 border-2 border-dashed border-[var(--border-dark)]/30 rounded bg-[var(--card-alt)]">ไม่มีรายการ</p>';
             modalControls['day-details-modal'].open();
         };
+
+        $('day-add-actions').addEventListener('click', e => {
+            const btn = e.target.closest('.day-add-btn'); if(!btn || !selectedCalendarDay) return;
+            modalControls['day-details-modal'].close();
+            openTransactionDraft({ Type: btn.dataset.type, Date: selectedCalendarDay, FromCalendar: true });
+        });
 
         const handleTransactionClick = (e) => {
             const card = e.target.closest('.transaction-item'); if(!card) return; const id = card.dataset.id;
@@ -12843,6 +12862,7 @@ button[class*="bg-[#00F5D4]"],button[class*="bg-[#06D6A0]"]{background:var(--rp-
         
         // Transaction draft helpers
         let transactionDraftVersion=0;
+        let draftFromCalendar=false; // Reopen the day popup after this draft is saved.
         const setBillDraft=(fixedCostId='',billMonth='',editing=false)=>{
             const linked=!!fixedCostId && !!billMonth;
             $('transaction-fixed-id').value=linked?fixedCostId:'';
@@ -12855,7 +12875,7 @@ button[class*="bg-[#00F5D4]"],button[class*="bg-[#06D6A0]"]{background:var(--rp-
         };
         const openTransactionDraft=(draft={})=>{
             stopTransactionVoice();
-            transactionDraftVersion++;
+            transactionDraftVersion++;draftFromCalendar=!!draft.FromCalendar;
             const form=$('transaction-form');form.reset();$('transaction-id').value='';$('transaction-revision').value='';setTransactionConflict(false);
             $('modal-title').textContent=draft.FixedCostID?'บันทึกจ่ายบิล':draft.Type==='Saving'?'ออมเพิ่ม':'เพิ่มรายการใหม่';
             $('transaction-type').innerHTML=[['Expense','รายจ่าย'],['Income','รายรับ'],['Saving','ออม'],['Investment','ลงทุน'],['FreeCashFlow','ทุนสำรอง']].map(t=>`<option value="${t[0]}">${t[1]}</option>`).join('');
@@ -13127,6 +13147,7 @@ button[class*="bg-[#00F5D4]"],button[class*="bg-[#06D6A0]"]{background:var(--rp-
             if(transactionConflict || transactionSavePending || ui.submitTransBtn.disabled) return;
             transactionDraftVersion++;
             const submittedVersion=transactionDraftVersion;
+            const returnToDay=draftFromCalendar?$('transaction-date').value:'';
             const id = $('transaction-id').value;
             const fixedCostId=$('transaction-fixed-id')?.value || '',billMonth=$('transaction-bill-month')?.value || '';
             if((fixedCostId || billMonth) && serverCapabilities.billPayments!==true)return showToast('กรุณาอัปเดต GAS และโหลดข้อมูลล่าสุดก่อนใช้การจ่ายบิล','error');
@@ -13190,8 +13211,10 @@ button[class*="bg-[#00F5D4]"],button[class*="bg-[#06D6A0]"]{background:var(--rp-
                 }
                 
                 if (submittedVersion === transactionDraftVersion) modalControls['transaction-modal'].close();
+                const savedVersion=transactionDraftVersion;
                 // Confirmed writes refresh the garden and bill status.
                 const refreshed=await init(true,true);
+                if(refreshed && returnToDay && savedVersion===transactionDraftVersion)window.openDayDetails(returnToDay);
                 if(refreshed && savingGoal)celebrateGoalSaving(savingGoal.GoalName,savingBefore);
             } catch(e) { 
                 showToast(e.message || 'บันทึกไม่สำเร็จ กรุณาโหลดข้อมูลล่าสุดก่อนลองใหม่', 'error');
@@ -13219,7 +13242,7 @@ button[class*="bg-[#00F5D4]"],button[class*="bg-[#06D6A0]"]{background:var(--rp-
             const t = state.allTransactions.find(t => t.ID == id);
             if (t) {
                 stopTransactionVoice();
-                transactionDraftVersion++;
+                transactionDraftVersion++;draftFromCalendar=false;
                 setTransactionConflict(false);
                 const form = $('transaction-form'); form.reset(); $('modal-title').textContent = 'แก้ไขรายการ'; $('transaction-id').value = t.ID; $('transaction-revision').value = t.Revision;
                 $('transaction-type').innerHTML = [['Expense','รายจ่าย'],['Income','รายรับ'],['Saving','ออม'],['Investment','ลงทุน'],['FreeCashFlow','ทุนสำรอง']].map(o=>`<option value="${o[0]}">${o[1]}</option>`).join(''); 
