@@ -404,7 +404,7 @@ function sectionShell({ id, eyebrow, title, subtitle, hint }) {
     sec.innerHTML = `
         <div class="mm3d-head">
             <div><span class="mm3d-eyebrow">${eyebrow}</span><h3>${title}</h3><p>${subtitle}</p></div>
-            <span class="mm3d-hint"><i class="ph-bold ph-hand-grabbing"></i> ${hint}</span>
+            <span class="mm3d-hint"><i class="i3d i3d-pointer" aria-hidden="true"></i> ${hint}</span>
         </div>
         <div class="mm3d-stage"><div class="mm3d-empty" hidden></div></div>
         <div class="mm3d-legend"></div>`;

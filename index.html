@@ -11,6 +11,7 @@
 	<!-- ตั้งค่า Icon สำหรับ Add to Home Screen -->
     <link rel="apple-touch-icon" href="Money02.PNG">
     <link rel="icon" type="image/png" href="Money02.PNG">
+    <link rel="preload" as="image" type="image/webp" href="icons-3d.webp?v=1">
     <meta name="apple-mobile-web-app-title" content="Money Mastery">
     
     <!-- Tailwind & Icons -->
@@ -10279,6 +10280,41 @@ button[class*="bg-[#00F5D4]"],button[class*="bg-[#06D6A0]"]{background:var(--rp-
 .type-icon[data-type="Investment"]{background-image:url(data:image/webp;base64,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)}
 .type-icon[data-type="FreeCashFlow"]{background-image:url(data:image/webp;base64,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)}
 </style>
+<style id="i3d-style">
+/* Every other icon: the same clay-and-gold models, one sprite (icons-3d.webp), sized with --s. */
+i.i3d{--s:1.6em;display:inline-block;width:var(--s)!important;height:var(--s)!important;flex:none;vertical-align:-.4em;border-radius:0!important;text-shadow:none!important;filter:drop-shadow(0 2px 2px rgba(0,0,0,.26));background:url(icons-3d.webp?v=1) calc(var(--x)*100%/9) calc(var(--y)*100%/10)/1000% auto no-repeat!important}
+i.i3d-md{--s:30px}i.i3d-lg{--s:44px}i.i3d-xl{--s:56px}i.i3d-hero{--s:84px;display:block;margin-inline:auto}i.i3d-watermark{--s:150px;filter:none}
+.retro-panel h3>i.i3d,.retro-panel h3 i.i3d,.modern-widgets h3>i.i3d{--s:32px;transform:none}
+.modern-brand-mark{background:none!important;box-shadow:none!important;transform:none!important;width:46px!important;height:46px!important}
+.modern-brand-mark i.i3d{--s:46px;transform:none}
+#bottom-nav-bar .nav-btn i.i3d{--s:28px;filter:grayscale(.75) opacity(.62);transition:transform .35s cubic-bezier(.2,.9,.25,1.4),filter .25s}
+#bottom-nav-bar .nav-btn.active i.i3d,#bottom-nav-bar .nav-btn:hover i.i3d{filter:drop-shadow(0 4px 4px rgba(0,0,0,.35));transform:translateY(-2px) scale(1.14)}
+#mobile-theme-toggle-btn i.i3d,#desktop-theme-toggle-btn i.i3d{--s:24px;transform:none}
+#voice-add-btn i.i3d,#scan-receipt-btn i.i3d,#modal-voice-add-btn i.i3d,#modal-scan-receipt-btn i.i3d{--s:24px;transform:none}
+#toast-icon.i3d{--s:30px}#transactions-page i.i3d-search{--s:20px}
+#transaction-action-modal i.i3d{--s:28px}
+.retro-card:hover>i.i3d-xl{transform:translateY(-3px) scale(1.06)}i.i3d-xl{transition:transform .35s cubic-bezier(.2,.9,.25,1.4)}
+.chart-empty i.i3d{--s:84px}
+#category-emoji-grid button i.i3d{--s:34px;vertical-align:middle}#category-emoji-preview i.i3d{--s:30px;vertical-align:middle}
+/* A category with a model sits on a soft pad in its type colour; one without keeps the emoji on the clay tile. */
+.mm3d-icon i.i3d{--s:94%;transition:transform .35s cubic-bezier(.2,.9,.25,1.4)}
+.mm3d-icon:has(>i.i3d),#transactions-list .transaction-item>div:first-child>div.mm3d-icon:has(>i.i3d):first-child{background:var(--pad,rgba(99,102,241,.16))!important;box-shadow:none!important;transform:none!important}
+.mm3d-icon:has(>i.i3d)::after{content:none}
+.mm3d-icon[data-type="Income"]{--pad:rgba(16,185,129,.18)}.mm3d-icon[data-type="Expense"]{--pad:rgba(244,63,107,.16)}.mm3d-icon[data-type="Saving"]{--pad:rgba(245,158,11,.2)}.mm3d-icon[data-type="Investment"]{--pad:rgba(139,92,246,.2)}.mm3d-icon[data-type="FreeCashFlow"]{--pad:rgba(14,165,233,.18)}
+@media(hover:hover){.transaction-item:hover .mm3d-icon i.i3d,.mm3d-icon:hover i.i3d{transform:scale(1.14) rotate(-6deg)}}
+@media(prefers-reduced-motion:reduce){i.i3d{transition:none!important}}
+.i3d-expense{--x:0;--y:0}.i3d-invest{--x:1;--y:0}.i3d-savingSprout{--x:2;--y:0}.i3d-reserveShield{--x:3;--y:0}.i3d-wallet{--x:4;--y:0}.i3d-dash{--x:5;--y:0}.i3d-list{--x:6;--y:0}.i3d-pie{--x:7;--y:0}.i3d-gear{--x:8;--y:0}.i3d-moon{--x:9;--y:0}
+.i3d-sun{--x:0;--y:1}.i3d-calendar{--x:1;--y:1}.i3d-briefcase{--x:2;--y:1}.i3d-mic{--x:3;--y:1}.i3d-camera{--x:4;--y:1}.i3d-search{--x:5;--y:1}.i3d-funnel{--x:6;--y:1}.i3d-trend{--x:7;--y:1}.i3d-scales{--x:8;--y:1}.i3d-fire{--x:9;--y:1}
+.i3d-health{--x:0;--y:2}.i3d-target{--x:1;--y:2}.i3d-sliders{--x:2;--y:2}.i3d-tag{--x:3;--y:2}.i3d-repeat{--x:4;--y:2}.i3d-stack{--x:5;--y:2}.i3d-gauge{--x:6;--y:2}.i3d-pointer{--x:7;--y:2}.i3d-wand{--x:8;--y:2}.i3d-copy{--x:9;--y:2}
+.i3d-pencil{--x:0;--y:3}.i3d-trash{--x:1;--y:3}.i3d-warning{--x:2;--y:3}.i3d-receipt{--x:3;--y:3}.i3d-ok{--x:4;--y:3}.i3d-err{--x:5;--y:3}.i3d-info{--x:6;--y:3}.i3d-moneybag{--x:7;--y:3}.i3d-cashfly{--x:8;--y:3}.i3d-plate{--x:9;--y:3}
+.i3d-coffee{--x:0;--y:4}.i3d-cart{--x:1;--y:4}.i3d-car{--x:2;--y:4}.i3d-taxi{--x:3;--y:4}.i3d-house{--x:4;--y:4}.i3d-bulb{--x:5;--y:4}.i3d-phone{--x:6;--y:4}.i3d-heart{--x:7;--y:4}.i3d-gradcap{--x:8;--y:4}.i3d-gift{--x:9;--y:4}
+.i3d-plane{--x:0;--y:5}.i3d-game{--x:1;--y:5}.i3d-rice{--x:2;--y:5}.i3d-noodle{--x:3;--y:5}.i3d-pizza{--x:4;--y:5}.i3d-burger{--x:5;--y:5}.i3d-salad{--x:6;--y:5}.i3d-cake{--x:7;--y:5}.i3d-apple{--x:8;--y:5}.i3d-soda{--x:9;--y:5}
+.i3d-boba{--x:0;--y:6}.i3d-beer{--x:1;--y:6}.i3d-shirt{--x:2;--y:6}.i3d-shoe{--x:3;--y:6}.i3d-lipstick{--x:4;--y:6}.i3d-ring{--x:5;--y:6}.i3d-headphone{--x:6;--y:6}.i3d-building{--x:7;--y:6}.i3d-key{--x:8;--y:6}.i3d-tools{--x:9;--y:6}
+.i3d-drop{--x:0;--y:7}.i3d-globe{--x:1;--y:7}.i3d-broom{--x:2;--y:7}.i3d-fuel{--x:3;--y:7}.i3d-bus{--x:4;--y:7}.i3d-train{--x:5;--y:7}.i3d-moto{--x:6;--y:7}.i3d-bed{--x:7;--y:7}.i3d-family{--x:8;--y:7}.i3d-baby{--x:9;--y:7}
+.i3d-granny{--x:0;--y:8}.i3d-dog{--x:1;--y:8}.i3d-cat{--x:2;--y:8}.i3d-hospital{--x:3;--y:8}.i3d-pill{--x:4;--y:8}.i3d-tooth{--x:5;--y:8}.i3d-gym{--x:6;--y:8}.i3d-books{--x:7;--y:8}.i3d-movie{--x:8;--y:8}.i3d-music{--x:9;--y:8}
+.i3d-lotus{--x:0;--y:9}.i3d-cash{--x:1;--y:9}.i3d-card{--x:2;--y:9}.i3d-bank{--x:3;--y:9}.i3d-gem{--x:4;--y:9}.i3d-laptop{--x:5;--y:9}.i3d-shop{--x:6;--y:9}.i3d-box{--x:7;--y:9}.i3d-coin{--x:8;--y:9}.i3d-lifebuoy{--x:9;--y:9}
+.i3d-pig{--x:0;--y:10}
+</style>
 <style id="reserve-card-style">
 #dashboard-page #summary-card-freecashflow{background-color:var(--card-bg)}
 #summary-free-cash-flow-cumulative{color:var(--rp-reserve)!important}
@@ -10329,7 +10365,7 @@ button[class*="bg-[#00F5D4]"],button[class*="bg-[#06D6A0]"]{background:var(--rp-
         <div id="pwa-install-banner" class="hidden fixed top-0 left-0 right-0 z-[9999] px-4 pb-4 pt-[calc(env(safe-area-inset-top)+1rem)] animate-slide-down">
             <div class="rounded-xl p-4 flex items-center justify-between bg-retro-card border-2 border-retro-border shadow-[4px_4px_0px_0px_var(--shadow-color)] max-w-md mx-auto">
                 <div class="flex items-center gap-3">
-                    <img src="https://cdn-icons-png.flaticon.com/512/3135/3135679.png" alt="App Icon" class="w-10 h-10 border border-retro-border rounded-lg bg-retro-alt">
+                    <img src="Money02.PNG" alt="" class="w-10 h-10 rounded-lg">
                     <div>
                         <h3 class="font-bold text-sm text-retro-text">ติดตั้งแอป Money Pro</h3>
                         <p class="text-xs text-retro-muted">โหลดไว ไม่ต้องเข้าผ่านเบราว์เซอร์</p>
@@ -10344,14 +10380,14 @@ button[class*="bg-[#00F5D4]"],button[class*="bg-[#06D6A0]"]{background:var(--rp-
         <nav id="bottom-nav-bar" class="fixed bottom-0 left-0 right-0 md:sticky md:top-0 md:w-24 lg:w-64 md:h-screen md:border-t-0 md:border-r-2 border-t-2 z-40 bottom-nav-retro border-[var(--border-dark)] md:overflow-y-auto">
             <div class="flex justify-around items-end md:flex-col md:justify-start md:items-stretch pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-2 px-2 md:p-4 lg:p-6 h-full gap-1 md:gap-4">
                 
-                <div class="modern-brand"><span class="modern-brand-mark"><i class="ph-bold ph-wallet"></i></span><div><strong>Money Mastery</strong><small>PERSONAL FINANCE</small></div></div>
+                <div class="modern-brand"><span class="modern-brand-mark"><i class="i3d i3d-wallet" aria-hidden="true"></i></span><div><strong>Money Mastery</strong><small>PERSONAL FINANCE</small></div></div>
                 <button data-page="dashboard-page" class="nav-btn active flex flex-col md:flex-row items-center md:justify-start w-16 md:w-full md:px-4 md:py-3 rounded-xl hover:bg-[var(--card-alt)]">
-                    <i class="ph-bold ph-squares-four text-2xl mb-1 md:mb-0 md:mr-3 lg:mr-4"></i>
+                    <i class="i3d i3d-dash mb-1 md:mb-0 md:mr-3 lg:mr-4" aria-hidden="true"></i>
                     <span class="text-[10px] md:text-xs font-bold uppercase tracking-wider hidden md:block lg:block">ภาพรวม</span>
                 </button>
                 
                 <button data-page="transactions-page" class="nav-btn flex flex-col md:flex-row items-center md:justify-start w-16 md:w-full md:px-4 md:py-3 rounded-xl hover:bg-[var(--card-alt)]">
-                    <i class="ph-bold ph-list-dashes text-2xl mb-1 md:mb-0 md:mr-3 lg:mr-4"></i>
+                    <i class="i3d i3d-list mb-1 md:mb-0 md:mr-3 lg:mr-4" aria-hidden="true"></i>
                     <span class="text-[10px] md:text-xs font-bold uppercase tracking-wider hidden md:block lg:block">รายการ</span>
                 </button>
                 
@@ -10361,19 +10397,19 @@ button[class*="bg-[#00F5D4]"],button[class*="bg-[#06D6A0]"]{background:var(--rp-
                 </button>
                 
                 <button data-page="analytics-page" class="nav-btn flex flex-col md:flex-row items-center md:justify-start md:mt-4 w-16 md:w-full md:px-4 md:py-3 rounded-xl hover:bg-[var(--card-alt)]">
-                    <i class="ph-bold ph-chart-pie-slice text-2xl mb-1 md:mb-0 md:mr-3 lg:mr-4"></i>
+                    <i class="i3d i3d-pie mb-1 md:mb-0 md:mr-3 lg:mr-4" aria-hidden="true"></i>
                     <span class="text-[10px] md:text-xs font-bold uppercase tracking-wider hidden md:block lg:block">รายงานสรุป</span>
                 </button>
                 
 <button data-page="settings-page" class="nav-btn flex flex-col md:flex-row items-center md:justify-start w-16 md:w-full md:px-4 md:py-3 rounded-xl hover:bg-[var(--card-alt)]">
-                    <i class="ph-bold ph-gear text-2xl mb-1 md:mb-0 md:mr-3 lg:mr-4"></i>
+                    <i class="i3d i3d-gear mb-1 md:mb-0 md:mr-3 lg:mr-4" aria-hidden="true"></i>
                     <span class="text-[10px] md:text-xs font-bold uppercase tracking-wider hidden md:block lg:block">ตั้งค่า</span>
                 </button>
 
                 <!-- Desktop Theme Toggle -->
                 <div class="mt-auto hidden md:block w-full pt-8">
                     <button type="button" id="desktop-theme-toggle-btn" class="retro-btn w-full bg-[var(--card-bg)] px-4 py-3 rounded-xl text-[var(--text-main)] flex items-center justify-center lg:justify-start hover:bg-[var(--card-alt)]">
-                        <i class="ph-bold ph-moon text-xl lg:mr-3"></i>
+                        <i class="i3d i3d-moon lg:mr-3" aria-hidden="true"></i>
                         <span class="hidden lg:block font-bold text-xs uppercase">ปรับธีมจอ</span>
                     </button>
                 </div>
@@ -10386,16 +10422,14 @@ button[class*="bg-[#00F5D4]"],button[class*="bg-[#06D6A0]"]{background:var(--rp-
             <!-- Mobile Header (Hidden on Desktop since Sidebar has logo) -->
             <header class="md:hidden sticky top-0 z-30 px-5 py-3 bg-[var(--bg-base)] border-b-2 border-retro-border flex justify-between items-center transition-colors duration-300">
                  <div class="flex items-center gap-3">
-                     <div class="w-10 h-10 rounded-lg bg-[#FFD166] border-2 border-retro-border flex items-center justify-center shadow-[2px_2px_0px_0px_var(--shadow-color)]">
-                         <i class="ph-fill ph-wallet text-[#1E1E24] text-xl"></i>
-                     </div>
+                     <i class="i3d i3d-wallet i3d-lg" aria-hidden="true"></i>
                      <div class="flex flex-col">
                         <h1 class="text-lg font-bold text-retro-text tracking-wide leading-none">Money Mastery</h1>
                      </div>
                  </div>
                  <div class="flex items-center gap-1">
                      <button type="button" id="mobile-theme-toggle-btn" class="retro-btn bg-retro-card w-8 h-8 rounded-lg text-retro-text flex items-center justify-center active:bg-retro-alt shrink-0 ml-1">
-                         <i class="ph-bold ph-moon"></i>
+                         <i class="i3d i3d-moon" aria-hidden="true"></i>
                      </button>
                  </div>
             </header>
@@ -10415,7 +10449,7 @@ button[class*="bg-[#00F5D4]"],button[class*="bg-[#06D6A0]"]{background:var(--rp-
                     
                     <div class="relative w-full md:w-48">
                         <button type="button" class="retro-btn bg-[var(--card-bg)] px-3 py-2 h-10 md:h-10 rounded-lg text-xs font-bold flex items-center gap-2 w-full justify-center hover:bg-[var(--card-alt)]">
-                            <i class="ph-bold ph-calendar-blank text-[#4361EE] shrink-0 text-base"></i>
+                            <i class="i3d i3d-calendar" aria-hidden="true"></i>
                             <span id="month-year-text" class="truncate text-retro-text tracking-wide">...</span>
                         </button>
                         <input type="month" id="native-month-picker" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" />
@@ -10442,7 +10476,7 @@ button[class*="bg-[#00F5D4]"],button[class*="bg-[#06D6A0]"]{background:var(--rp-
                         <!-- Net Balance -->
                         <div class="net-balance-card retro-panel p-5 col-span-2 lg:col-span-2 relative overflow-hidden bg-retro-card mb-0 border-retro-border flex flex-col justify-center">
                             <div class="absolute -right-4 -bottom-4 md:-right-8 md:-bottom-8 opacity-[0.05] transform rotate-12 pointer-events-none">
-                                <i class="ph-fill ph-wallet text-8xl md:text-[140px] text-[var(--text-main)]"></i>
+                                <i class="i3d i3d-wallet i3d-watermark" aria-hidden="true"></i>
                             </div>
                             <p class="text-sm font-bold text-retro-muted uppercase">เงินคงเหลือสุทธิ</p>
                             <p id="summary-balance" class="text-4xl md:text-5xl font-black mt-1 text-retro-text font-mono-num tracking-tighter">0.00</p>
@@ -10490,7 +10524,7 @@ button[class*="bg-[#00F5D4]"],button[class*="bg-[#06D6A0]"]{background:var(--rp-
                         <!-- 1. Investment Portfolio -->
                         <div class="retro-panel p-4 md:p-5 m-0 h-full flex flex-col order-1 md:order-3 xl:order-4 md:col-span-1 xl:col-span-1">
                             <h3 class="font-bold text-retro-text mb-3 flex items-center gap-2 border-b-2 border-retro-border pb-2">
-                                <i class="ph-fill ph-briefcase text-[#8338EC]"></i> พอร์ตลงทุน (สะสม)
+                                <i class="i3d i3d-briefcase" aria-hidden="true"></i> พอร์ตลงทุน (สะสม)
                             </h3>
                             <div class="grid grid-cols-2 gap-2 mb-3">
                                 <div id="summary-card-investment-cumulative" class="retro-card p-3 cursor-pointer bg-[#2D00F7] text-white border-[var(--border-dark)] col-span-2">
@@ -10504,7 +10538,7 @@ button[class*="bg-[#00F5D4]"],button[class*="bg-[#06D6A0]"]{background:var(--rp-
                         <!-- 2. Calendar -->
                         <div class="retro-panel p-4 md:p-5 m-0 h-full flex flex-col order-2 md:order-4 xl:order-5 md:col-span-1 xl:col-span-1">
                             <div class="flex justify-between items-center mb-4 border-b-2 border-[var(--border-dark)] pb-2">
-                                <h3 class="font-bold text-retro-text flex items-center gap-2"><i class="ph-fill ph-calendar text-[#06D6A0]"></i> ปฏิทินการเงิน</h3>
+                                <h3 class="font-bold text-retro-text flex items-center gap-2"><i class="i3d i3d-calendar" aria-hidden="true"></i> ปฏิทินการเงิน</h3>
                             </div>
                             <div id="calendar-container" class="text-sm flex-1"></div>
                         </div>
@@ -10514,7 +10548,7 @@ button[class*="bg-[#00F5D4]"],button[class*="bg-[#06D6A0]"]{background:var(--rp-
                         <!-- 4. Expense Chart -->
                         <div class="retro-panel p-4 md:p-5 m-0 h-full flex flex-col order-4 md:order-1 xl:order-1 md:col-span-2 xl:col-span-2">
                             <h3 class="font-bold text-retro-text mb-2 border-b-2 border-[var(--border-dark)] pb-2 flex items-center gap-2">
-                                <i class="ph-fill ph-chart-pie-slice text-[#EF476F]"></i> สัดส่วนรายจ่าย
+                                <i class="i3d i3d-pie" aria-hidden="true"></i> สัดส่วนรายจ่าย
                             </h3>
                             <div class="flex-1 relative mt-4 min-h-[400px] md:min-h-[350px] xl:min-h-[450px] w-full mx-auto flex items-center justify-center">
                                 <canvas id="expenseChart"></canvas>
@@ -10534,8 +10568,8 @@ button[class*="bg-[#00F5D4]"],button[class*="bg-[#06D6A0]"]{background:var(--rp-
                         <!-- Actions -->
                         <div class="grid grid-cols-3 lg:flex gap-2 w-full lg:w-auto">
                             <button id="select-transactions-btn" class="retro-btn bg-[var(--card-bg)] text-[var(--text-main)] px-1 py-2.5 md:px-4 md:py-2.5 rounded-xl text-[11px] sm:text-sm font-bold shadow-[2px_2px_0px_0px_var(--shadow-color)] flex items-center justify-center text-center leading-none">เลือกรายการ</button>
-                            <button id="voice-add-btn" class="retro-btn bg-[#00F5D4] text-[#1E1E24] px-1 py-2.5 md:px-4 md:py-2.5 rounded-xl text-[11px] sm:text-sm flex items-center justify-center gap-1 font-bold shadow-[2px_2px_0px_0px_var(--shadow-color)]"><i class="ph-bold ph-microphone text-[14px] md:text-lg"></i> <span class="leading-none">พูดบันทึก</span></button>
-                            <button id="scan-receipt-btn" class="retro-btn bg-[#FFD166] text-[#1E1E24] px-1 py-2.5 md:px-4 md:py-2.5 rounded-xl text-[11px] sm:text-sm flex items-center justify-center gap-1 font-bold shadow-[2px_2px_0px_0px_var(--shadow-color)]"><i class="ph-bold ph-camera text-[14px] md:text-lg"></i> <span class="leading-none">สแกนสลิป</span></button>
+                            <button id="voice-add-btn" class="retro-btn bg-[#00F5D4] text-[#1E1E24] px-1 py-2.5 md:px-4 md:py-2.5 rounded-xl text-[11px] sm:text-sm flex items-center justify-center gap-1 font-bold shadow-[2px_2px_0px_0px_var(--shadow-color)]"><i class="i3d i3d-mic" aria-hidden="true"></i> <span class="leading-none">พูดบันทึก</span></button>
+                            <button id="scan-receipt-btn" class="retro-btn bg-[#FFD166] text-[#1E1E24] px-1 py-2.5 md:px-4 md:py-2.5 rounded-xl text-[11px] sm:text-sm flex items-center justify-center gap-1 font-bold shadow-[2px_2px_0px_0px_var(--shadow-color)]"><i class="i3d i3d-camera" aria-hidden="true"></i> <span class="leading-none">สแกนสลิป</span></button>
                             <input type="file" id="receipt-uploader" accept="image/*" multiple class="hidden">
                         </div>
                         
@@ -10543,7 +10577,7 @@ button[class*="bg-[#00F5D4]"],button[class*="bg-[#06D6A0]"]{background:var(--rp-
                         <div class="retro-panel p-3 mb-0 lg:ml-auto w-full lg:w-[600px] shadow-[2px_2px_0px_0px_var(--shadow-color)]">
                             <div class="flex flex-col md:flex-row gap-3">
                                 <div class="relative flex-1">
-                                    <i class="ph-bold ph-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-[var(--text-muted)]"></i>
+                                    <i class="i3d i3d-search absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true"></i>
                                     <input type="text" id="transaction-search-input" class="retro-input w-full pl-9 p-2 text-sm bg-[var(--card-bg)] text-[var(--text-main)]" placeholder="ค้นหาชื่อรายการ...">
                                 </div>
                                 <div class="flex gap-2 items-center">
@@ -10582,7 +10616,7 @@ button[class*="bg-[#00F5D4]"],button[class*="bg-[#06D6A0]"]{background:var(--rp-
 
                     <!-- Top Filters -->
                     <div class="retro-panel p-4 m-0 flex flex-wrap gap-4 items-center bg-[var(--card-alt)] border-[var(--border-dark)]">
-                        <span class="font-black text-[var(--text-main)] mr-2"><i class="ph-fill ph-funnel"></i> ตัวกรองรายงาน:</span>
+                        <span class="font-black text-[var(--text-main)] mr-2"><i class="i3d i3d-funnel" aria-hidden="true"></i> ตัวกรองรายงาน:</span>
                         <select id="analytics-mode-select" class="retro-input p-2 px-4 text-sm font-bold bg-[var(--card-bg)] shadow-[2px_2px_0px_0px_var(--shadow-color)]">
                             <option value="monthly">รายเดือน</option>
                             <option value="yearly">รายปี</option>
@@ -10597,7 +10631,7 @@ button[class*="bg-[#00F5D4]"],button[class*="bg-[#06D6A0]"]{background:var(--rp-
                         <!-- Net Worth -->
                         <div class="retro-panel p-4 md:p-6 m-0 h-full flex flex-col">
                             <h3 class="font-bold text-[var(--text-main)] border-b-2 border-[var(--border-dark)] pb-2 mb-3 flex items-center gap-2">
-                                <i class="ph-fill ph-chart-line-up text-blue-500 text-xl"></i> 
+                                <i class="i3d i3d-trend" aria-hidden="true"></i> 
                                 <div>
                                     <span id="analytics-nw-title" class="block">ยอดเงินลงทุนและเงินสำรองสะสม</span>
                                     <span class="text-[10px] font-bold text-[var(--text-muted)] uppercase block -mt-1">ออม + ลงทุน</span>
@@ -10609,7 +10643,7 @@ button[class*="bg-[#00F5D4]"],button[class*="bg-[#06D6A0]"]{background:var(--rp-
                         <!-- Income vs Expense -->
                         <div class="retro-panel p-4 md:p-6 m-0 h-full flex flex-col">
                             <h3 class="font-bold text-[var(--text-main)] border-b-2 border-[var(--border-dark)] pb-2 mb-3 flex items-center gap-2">
-                                <i class="ph-fill ph-scales text-[#FFD166] text-xl"></i>
+                                <i class="i3d i3d-scales" aria-hidden="true"></i>
                                 <span id="analytics-ie-title">รายรับ vs รายจ่าย</span>
                             </h3>
                             <div class="flex-1 relative min-h-[250px] max-h-[400px] w-full"><canvas id="yearly-income-expense-chart"></canvas></div>
@@ -10618,7 +10652,7 @@ button[class*="bg-[#00F5D4]"],button[class*="bg-[#06D6A0]"]{background:var(--rp-
                         <!-- Top Expenses -->
                         <div class="retro-panel p-4 md:p-6 m-0 h-full flex flex-col">
                             <h3 class="font-bold text-[var(--text-main)] border-b-2 border-[var(--border-dark)] pb-2 mb-3 flex items-center gap-2">
-                                <i class="ph-fill ph-fire text-[#EF476F] text-xl"></i>
+                                <i class="i3d i3d-fire" aria-hidden="true"></i>
                                 <span id="analytics-top-title">10 รายจ่ายสูงสุด</span>
                             </h3>
                             <div class="flex-1 relative min-h-[380px] md:min-h-[300px] max-h-[450px] w-full flex items-center justify-center"><canvas id="yearly-top-expense-chart"></canvas></div>
@@ -10627,7 +10661,7 @@ button[class*="bg-[#00F5D4]"],button[class*="bg-[#06D6A0]"]{background:var(--rp-
                         <!-- Investment Summary List -->
                         <div class="retro-panel p-4 md:p-6 m-0 h-full flex flex-col bg-retro-invest border-[var(--border-dark)]">
                             <h3 class="font-bold text-[var(--text-main)] border-b-2 border-[var(--border-dark)]/30 pb-2 mb-3 flex items-center gap-2">
-                                <i class="ph-fill ph-chart-pie-slice text-[#8338EC] text-xl"></i>
+                                <i class="i3d i3d-invest" aria-hidden="true"></i>
                                 <span id="analytics-inv-title">สรุปยอดลงทุน</span>
                             </h3>
                             <div id="yearly-investment-summary-list" class="flex-1 space-y-3 overflow-y-auto pr-1"></div>
@@ -10642,7 +10676,7 @@ button[class*="bg-[#00F5D4]"],button[class*="bg-[#06D6A0]"]{background:var(--rp-
                             <!-- Health -->
                             <div class="retro-panel p-5 m-0 bg-retro-fcf border-[#118AB2] shadow-[4px_4px_0_0_#118AB2]">
                                 <h3 id="financial-health-checkup-title" class="font-black text-xl mb-4 text-[#118AB2] border-b-2 border-[#118AB2]/30 pb-2 flex items-center gap-2">
-                                    <i class="ph-fill ph-stethoscope text-2xl"></i> ตรวจสุขภาพการเงิน
+                                    <i class="i3d i3d-health" aria-hidden="true"></i> ตรวจสุขภาพการเงิน
                                 </h3>
                                 <div id="financial-health-checkup" class="space-y-4"></div>
                             </div>
@@ -10650,7 +10684,7 @@ button[class*="bg-[#00F5D4]"],button[class*="bg-[#06D6A0]"]{background:var(--rp-
                             <!-- Goals -->
                             <div class="retro-panel p-5 m-0 border-2 border-[#FFD166] bg-retro-saving shadow-[4px_4px_0_0_#FFD166]">
                                 <h3 class="font-bold text-retro-text mb-4 flex items-center gap-2 border-b-2 border-[#FFD166]/50 pb-2">
-                                    <i class="ph-fill ph-target text-[#E07A5F] text-2xl"></i> สรุปความคืบหน้าเป้าหมาย
+                                    <i class="i3d i3d-target" aria-hidden="true"></i> สรุปความคืบหน้าเป้าหมาย
                                 </h3>
                                 <div id="goal-summary-list" class="space-y-4 overflow-y-auto max-h-80 pr-1"></div>
                             </div>
@@ -10667,7 +10701,7 @@ button[class*="bg-[#00F5D4]"],button[class*="bg-[#06D6A0]"]{background:var(--rp-
                         <!-- General Settings Column -->
                         <div class="col-span-1 space-y-6">
                             <div class="retro-panel p-5 m-0">
-                                <h3 class="font-bold text-[var(--text-main)] border-b-2 border-[var(--border-dark)] pb-2 mb-4 flex items-center gap-2"><i class="ph-fill ph-sliders text-xl text-[#4361EE]"></i> ทั่วไป</h3>
+                                <h3 class="font-bold text-[var(--text-main)] border-b-2 border-[var(--border-dark)] pb-2 mb-4 flex items-center gap-2"><i class="i3d i3d-sliders" aria-hidden="true"></i> ทั่วไป</h3>
                                 <div class="space-y-4">
                                     <div>
                                         <label class="text-xs font-bold text-[var(--text-muted)] ml-1 uppercase">วันตัดรอบบิล (1-28)</label>
@@ -10682,23 +10716,23 @@ button[class*="bg-[#00F5D4]"],button[class*="bg-[#06D6A0]"]{background:var(--rp-
                             <!-- Management Triggers -->
                             <div class="grid grid-cols-2 gap-3">
                                 <div class="retro-card p-4 cursor-pointer hover:bg-[var(--card-bg)] flex flex-col items-center text-center text-[var(--text-main)]" id="manage-category-trigger">
-                                    <div class="w-12 h-12 bg-[#06D6A0] rounded-full border-2 border-[var(--border-dark)] flex items-center justify-center mb-3 shadow-[2px_2px_0px_0px_var(--shadow-color)] transition-transform group-hover:scale-110"><i class="ph-bold ph-tag text-2xl text-[#1E1E24]"></i></div>
+                                    <i class="i3d i3d-tag i3d-xl mb-2" aria-hidden="true"></i>
                                     <h4 class="font-bold text-sm">หมวดหมู่</h4><p class="text-[10px] text-[var(--text-muted)] font-bold uppercase mt-1">จัดการประเภท</p>
                                 </div>
                                 <div class="retro-card p-4 cursor-pointer hover:bg-[var(--card-bg)] flex flex-col items-center text-center text-[var(--text-main)]" id="manage-goal-trigger">
-                                    <div class="w-12 h-12 bg-[#FFD166] rounded-full border-2 border-[var(--border-dark)] flex items-center justify-center mb-3 shadow-[2px_2px_0px_0px_var(--shadow-color)] transition-transform group-hover:scale-110"><i class="ph-bold ph-target text-2xl text-[#1E1E24]"></i></div>
+                                    <i class="i3d i3d-target i3d-xl mb-2" aria-hidden="true"></i>
                                     <h4 class="font-bold text-sm">เป้าหมาย</h4><p class="text-[10px] text-[var(--text-muted)] font-bold uppercase mt-1">ตั้งเป้าเงินออม</p>
                                 </div>
                                  <div class="retro-card p-4 cursor-pointer hover:bg-[var(--card-bg)] flex flex-col items-center text-center text-[var(--text-main)]" id="manage-fixed-trigger">
-                                    <div class="w-12 h-12 bg-[#EF476F] rounded-full border-2 border-[var(--border-dark)] flex items-center justify-center mb-3 shadow-[2px_2px_0px_0px_var(--shadow-color)] transition-transform group-hover:scale-110"><i class="ph-bold ph-repeat text-2xl text-white"></i></div>
+                                    <i class="i3d i3d-repeat i3d-xl mb-2" aria-hidden="true"></i>
                                     <h4 class="font-bold text-sm">จ่ายคงที่</h4><p class="text-[10px] text-[var(--text-muted)] font-bold uppercase mt-1">ตั้งค่ารายเดือน</p>
                                 </div>
                                 <div class="retro-card p-4 cursor-pointer hover:bg-[var(--card-bg)] flex flex-col items-center text-center text-[var(--text-main)]" id="manage-batch-trigger">
-                                    <div class="w-12 h-12 bg-[#8338EC] rounded-full border-2 border-[var(--border-dark)] flex items-center justify-center mb-3 shadow-[2px_2px_0px_0px_var(--shadow-color)] transition-transform group-hover:scale-110"><i class="ph-bold ph-stack text-2xl text-white"></i></div>
+                                    <i class="i3d i3d-stack i3d-xl mb-2" aria-hidden="true"></i>
                                     <h4 class="font-bold text-sm">เพิ่มล่วงหน้า</h4><p class="text-[10px] text-[var(--text-muted)] font-bold uppercase mt-1">ทีละหลายเดือน</p>
                                 </div>
                                 <button type="button" class="retro-card p-4 cursor-pointer hover:bg-[var(--card-bg)] col-span-2 flex items-center justify-center gap-3 text-[var(--text-main)]" id="manage-budget-trigger">
-                                    <span class="w-12 h-12 bg-[#4361EE] rounded-full border-2 border-[var(--border-dark)] flex items-center justify-center shadow-[2px_2px_0px_0px_var(--shadow-color)]"><i class="ph-bold ph-gauge text-2xl text-white"></i></span>
+                                    <i class="i3d i3d-gauge i3d-xl" aria-hidden="true"></i>
                                     <span class="text-left"><span class="block font-bold text-sm">งบรายหมวด</span><span class="block text-[10px] text-[var(--text-muted)] font-bold uppercase mt-1">คุมเงินต่อรอบและต่อวัน</span></span>
                                 </button>
                             </div>
@@ -10718,7 +10752,7 @@ button[class*="bg-[#00F5D4]"],button[class*="bg-[#06D6A0]"]{background:var(--rp-
                             
                             <!-- Placeholder when no setting is selected -->
                             <div id="settings-placeholder" class="retro-panel p-8 m-0 h-full flex flex-col items-center justify-center border-dashed border-4 border-[var(--border-dark)]/20 bg-transparent text-center">
-                                <i class="ph-fill ph-hand-pointing text-6xl text-[var(--text-muted)] opacity-50 mb-4"></i>
+                                <i class="i3d i3d-pointer i3d-hero mb-4" aria-hidden="true"></i>
                                 <p class="text-lg font-bold text-[var(--text-muted)]">เลือกเมนูการจัดการ</p>
                                 <p class="text-sm text-[var(--text-muted)] mt-2">เพื่อแก้ไขหมวดหมู่ เป้าหมาย หรือรายจ่ายคงที่</p>
                             </div>
@@ -10739,8 +10773,8 @@ button[class*="bg-[#00F5D4]"],button[class*="bg-[#06D6A0]"]{background:var(--rp-
                 <div class="flex justify-between items-center mb-6">
                     <h3 id="modal-title" class="text-2xl font-black uppercase">ทำรายการ</h3>
                     <div class="flex gap-2">
-                        <button type="button" id="modal-voice-add-btn" class="retro-btn bg-[#00F5D4] text-[#1E1E24] px-3 py-1.5 rounded-lg text-sm flex items-center gap-1 font-bold shadow-[2px_2px_0px_0px_var(--shadow-color)]"><i class="ph-bold ph-microphone"></i> <span class="hidden md:block">เสียง</span></button>
-                        <button type="button" id="modal-scan-receipt-btn" class="retro-btn bg-[#FFD166] text-[#1E1E24] px-3 py-1.5 rounded-lg text-sm flex items-center gap-1 font-bold shadow-[2px_2px_0px_0px_var(--shadow-color)]"><i class="ph-bold ph-camera"></i> <span class="hidden md:block">สแกน</span></button>
+                        <button type="button" id="modal-voice-add-btn" class="retro-btn bg-[#00F5D4] text-[#1E1E24] px-3 py-1.5 rounded-lg text-sm flex items-center gap-1 font-bold shadow-[2px_2px_0px_0px_var(--shadow-color)]"><i class="i3d i3d-mic" aria-hidden="true"></i> <span class="hidden md:block">เสียง</span></button>
+                        <button type="button" id="modal-scan-receipt-btn" class="retro-btn bg-[#FFD166] text-[#1E1E24] px-3 py-1.5 rounded-lg text-sm flex items-center gap-1 font-bold shadow-[2px_2px_0px_0px_var(--shadow-color)]"><i class="i3d i3d-camera" aria-hidden="true"></i> <span class="hidden md:block">สแกน</span></button>
                     </div>
                 </div>
                 <form id="transaction-form" class="space-y-4">
@@ -10769,7 +10803,7 @@ button[class*="bg-[#00F5D4]"],button[class*="bg-[#06D6A0]"]{background:var(--rp-
                         <div id="autocomplete-suggestions" class="hidden mt-2 flex flex-wrap gap-2"></div>
                         <!-- Auto-categorize badge -->
                         <div id="autocategorize-badge" class="hidden mt-2 flex items-center gap-2 bg-retro-alt border border-[#4361EE]/40 rounded-lg px-3 py-2">
-                            <i class="ph-fill ph-magic-wand text-[#4361EE] text-sm"></i>
+                            <i class="i3d i3d-wand" aria-hidden="true"></i>
                             <span class="text-xs font-bold text-retro-muted">แนะนำหมวด:</span>
                             <span id="autocategorize-label" class="text-xs font-black text-[#4361EE]"></span>
                             <button type="button" id="autocategorize-apply-btn" class="ml-auto text-[10px] font-black bg-[#4361EE] text-white px-2 py-0.5 rounded-md">ใช้เลย</button>
@@ -10782,7 +10816,7 @@ button[class*="bg-[#00F5D4]"],button[class*="bg-[#06D6A0]"]{background:var(--rp-
                         <div class="bg-retro-saving border-2 border-[#FFD166] rounded-xl p-3 space-y-3">
                             <div class="flex items-center justify-between">
                                 <div class="flex items-center gap-2">
-                                    <span class="text-lg">🎯</span>
+                                    <i class="i3d i3d-target i3d-md" aria-hidden="true"></i>
                                     <div>
                                         <p class="text-sm font-black text-retro-text">ใช้เงินออมเป้าหมาย</p>
                                         <p class="text-[10px] font-bold text-[#06D6A0] uppercase">บันทึกถอนออม · ไม่นับเป็นรายจ่าย</p>
@@ -10884,7 +10918,7 @@ button[class*="bg-[#00F5D4]"],button[class*="bg-[#06D6A0]"]{background:var(--rp-
     <div id="category-modal" class="fixed inset-0 z-50 hidden"><div class="modal-backdrop absolute inset-0"></div><div class="modal-sheet p-6 text-retro-text md:pt-8"><h3 class="text-center font-black text-xl mb-4 uppercase border-b-2 border-retro-border pb-2" id="category-modal-title">จัดการหมวดหมู่</h3><form id="category-form" class="space-y-3 pt-2"><input type="hidden" id="category-original-name"><select id="category-form-type" class="retro-input w-full p-3 font-bold"></select><div class="category-emoji-control"><label for="category-form-emoji">Emoji ของหมวดหมู่</label><div class="category-emoji-row"><input id="category-form-emoji" class="retro-input w-full p-3" placeholder="พิมพ์หรือวาง Emoji" autocomplete="off"><button type="button" id="category-emoji-toggle" class="retro-btn" aria-expanded="false" aria-controls="category-emoji-picker"><span id="category-emoji-preview" aria-hidden="true">😊</span> เลือก Emoji</button></div><div id="category-emoji-picker" hidden><label for="category-emoji-group">กลุ่ม Emoji</label><select id="category-emoji-group" class="retro-input"></select><div id="category-emoji-grid" role="group" aria-label="เลือก Emoji สำหรับหมวดหมู่"></div><p id="category-emoji-status" aria-live="polite">กด Emoji ที่ต้องการเพื่อเลือก</p></div></div><input id="category-form-name" class="retro-input w-full p-3 font-bold" placeholder="ชื่อหมวดหมู่"><div class="flex gap-3 mt-6"><button type="button" id="cancel-category-modal-btn" class="modal-cancel-btn retro-btn w-full bg-retro-card py-3 rounded-xl shadow-[3px_3px_0px_0px_var(--shadow-color)] font-bold">ยกเลิก</button><button type="submit" class="retro-btn w-full bg-[#06D6A0] text-[#1E1E24] py-3 rounded-xl shadow-[3px_3px_0px_0px_var(--shadow-color)] font-black">บันทึก</button></div></form></div></div>
     
     <!-- Action Modal -->
-    <div id="transaction-action-modal" class="fixed inset-0 z-50 hidden"><div class="modal-backdrop absolute inset-0"></div><div class="modal-sheet p-6 text-retro-text"><div id="transaction-action-details" class="mb-5 p-4 retro-card bg-[var(--bg-saving)] border-2 border-retro-border rounded-xl text-center"></div><div class="space-y-3"><button id="transaction-action-duplicate-btn" class="retro-btn w-full bg-[#06D6A0] text-[#1E1E24] py-3.5 rounded-xl font-black shadow-[3px_3px_0px_0px_var(--shadow-color)] flex justify-center items-center gap-2"><i class="ph-bold ph-copy"></i> ทำซ้ำ</button><button id="transaction-action-edit-btn" class="retro-btn w-full bg-[#4361EE] text-white py-3.5 rounded-xl font-black shadow-[3px_3px_0px_0px_var(--shadow-color)] flex justify-center items-center gap-2"><i class="ph-bold ph-pencil-simple"></i> แก้ไข</button><button id="transaction-action-delete-btn" class="retro-btn w-full bg-[#EF476F] text-white py-3.5 rounded-xl font-black shadow-[3px_3px_0px_0px_var(--shadow-color)] flex justify-center items-center gap-2"><i class="ph-bold ph-trash"></i> ลบ</button><button id="cancel-transaction-action-modal-btn" class="modal-cancel-btn retro-btn w-full bg-[var(--card-bg)] py-3.5 mt-2 rounded-xl font-bold shadow-[3px_3px_0px_0px_var(--shadow-color)]">ยกเลิก</button></div></div></div>
+    <div id="transaction-action-modal" class="fixed inset-0 z-50 hidden"><div class="modal-backdrop absolute inset-0"></div><div class="modal-sheet p-6 text-retro-text"><div id="transaction-action-details" class="mb-5 p-4 retro-card bg-[var(--bg-saving)] border-2 border-retro-border rounded-xl text-center"></div><div class="space-y-3"><button id="transaction-action-duplicate-btn" class="retro-btn w-full bg-[#06D6A0] text-[#1E1E24] py-3.5 rounded-xl font-black shadow-[3px_3px_0px_0px_var(--shadow-color)] flex justify-center items-center gap-2"><i class="i3d i3d-copy" aria-hidden="true"></i> ทำซ้ำ</button><button id="transaction-action-edit-btn" class="retro-btn w-full bg-[#4361EE] text-white py-3.5 rounded-xl font-black shadow-[3px_3px_0px_0px_var(--shadow-color)] flex justify-center items-center gap-2"><i class="i3d i3d-pencil" aria-hidden="true"></i> แก้ไข</button><button id="transaction-action-delete-btn" class="retro-btn w-full bg-[#EF476F] text-white py-3.5 rounded-xl font-black shadow-[3px_3px_0px_0px_var(--shadow-color)] flex justify-center items-center gap-2"><i class="i3d i3d-trash" aria-hidden="true"></i> ลบ</button><button id="cancel-transaction-action-modal-btn" class="modal-cancel-btn retro-btn w-full bg-[var(--card-bg)] py-3.5 mt-2 rounded-xl font-bold shadow-[3px_3px_0px_0px_var(--shadow-color)]">ยกเลิก</button></div></div></div>
     
     <!-- Bulk Edit Modal -->
     <div id="bulk-edit-modal" class="fixed inset-0 z-50 hidden"><div class="modal-backdrop absolute inset-0"></div><div class="modal-sheet p-6 text-retro-text md:pt-8"><h3 id="bulk-edit-modal-title" class="text-center font-black text-xl mb-4 uppercase border-b-2 border-retro-border pb-2"></h3><form id="bulk-edit-form" class="space-y-3 pt-2"><select id="bulk-edit-type" class="retro-input w-full p-3 font-bold"></select><select id="bulk-edit-category" class="retro-input w-full p-3 font-bold"></select><input id="bulk-edit-description" class="retro-input w-full p-3" placeholder="แก้ไขคำอธิบาย"><div class="grid grid-cols-2 gap-3 mt-6"><button type="button" id="cancel-bulk-edit-modal-btn" class="modal-cancel-btn retro-btn bg-retro-card py-3 rounded-xl shadow-[3px_3px_0px_0px_var(--shadow-color)] font-bold">ยกเลิก</button><button type="submit" class="retro-btn bg-[#4361EE] text-white py-3 rounded-xl shadow-[3px_3px_0px_0px_var(--shadow-color)] font-black">บันทึก</button></div></form></div></div>
@@ -10916,7 +10950,7 @@ button[class*="bg-[#00F5D4]"],button[class*="bg-[#06D6A0]"]{background:var(--rp-
     </div>
 
     <!-- Confirm Modal -->
-    <div id="confirm-modal" class="fixed inset-0 z-[60] hidden flex items-center justify-center px-4"><div class="modal-backdrop absolute inset-0"></div><div class="retro-panel bg-[var(--card-bg)] p-6 md:p-8 w-full max-w-sm relative z-10 text-center shadow-[8px_8px_0px_0px_var(--shadow-color)] m-0"><div class="w-16 h-16 mx-auto bg-[#FFD166] rounded-full border-2 border-[var(--border-dark)] flex items-center justify-center mb-5 shadow-[2px_2px_0px_0px_var(--shadow-color)]"><i class="ph-bold ph-warning text-4xl text-[#1E1E24]"></i></div><h3 class="font-black text-2xl mb-2 uppercase text-[var(--text-main)]">ยืนยัน</h3><p id="confirm-modal-message" class="text-[var(--text-muted)] mb-8 text-sm font-bold"></p><div class="flex gap-3"><button id="confirm-modal-cancel-btn" class="modal-cancel-btn retro-btn flex-1 bg-[var(--card-bg)] text-[var(--text-main)] py-3 rounded-xl font-bold shadow-[3px_3px_0_0_var(--shadow-color)]">ยกเลิก</button><button id="confirm-modal-confirm-btn" class="retro-btn flex-1 bg-[#EF476F] text-white py-3 rounded-xl font-black shadow-[3px_3px_0_0_var(--shadow-color)]">ยืนยันลบ</button></div></div></div>
+    <div id="confirm-modal" class="fixed inset-0 z-[60] hidden flex items-center justify-center px-4"><div class="modal-backdrop absolute inset-0"></div><div class="retro-panel bg-[var(--card-bg)] p-6 md:p-8 w-full max-w-sm relative z-10 text-center shadow-[8px_8px_0px_0px_var(--shadow-color)] m-0"><i class="i3d i3d-warning i3d-hero mb-4" aria-hidden="true"></i><h3 class="font-black text-2xl mb-2 uppercase text-[var(--text-main)]">ยืนยัน</h3><p id="confirm-modal-message" class="text-[var(--text-muted)] mb-8 text-sm font-bold"></p><div class="flex gap-3"><button id="confirm-modal-cancel-btn" class="modal-cancel-btn retro-btn flex-1 bg-[var(--card-bg)] text-[var(--text-main)] py-3 rounded-xl font-bold shadow-[3px_3px_0_0_var(--shadow-color)]">ยกเลิก</button><button id="confirm-modal-confirm-btn" class="retro-btn flex-1 bg-[#EF476F] text-white py-3 rounded-xl font-black shadow-[3px_3px_0_0_var(--shadow-color)]">ยืนยันลบ</button></div></div></div>
 
     <!-- Spinner (หน้าต่าง Loading จะขึ้นมาเฉพาะจังหวะบันทึกกับโหลดข้อมูล) -->
     <div id="loading-spinner" class="hidden fixed inset-0 bg-[var(--bg-base)]/50 backdrop-blur-sm flex items-center justify-center z-[70]">
@@ -10928,7 +10962,7 @@ button[class*="bg-[#00F5D4]"],button[class*="bg-[#06D6A0]"]{background:var(--rp-
     
     <!-- Toast -->
     <div id="toast" class="fixed top-6 left-1/2 -translate-x-1/2 bg-[var(--card-bg)] border-2 border-[var(--border-dark)] shadow-[4px_4px_0px_0px_var(--shadow-color)] rounded-lg px-6 py-3 z-[80] flex items-center gap-2 transition-all duration-300 opacity-0 translate-y-[-20px] pointer-events-none font-bold w-max max-w-[90%]">
-        <i class="ph-fill ph-check-circle text-[#06D6A0] text-xl shrink-0" id="toast-icon"></i>
+        <i class="i3d i3d-ok" id="toast-icon" aria-hidden="true"></i>
         <p id="toast-message" class="text-sm text-[var(--text-main)]"></p>
     </div>
 
@@ -10942,19 +10976,7 @@ button[class*="bg-[#00F5D4]"],button[class*="bg-[#06D6A0]"]{background:var(--rp-
             "display": "standalone",
             "background_color": "#Fdfbf7",
             "theme_color": "#4361EE",
-            "icons": [
-                {
-                    "src": "https://cdn-icons-png.flaticon.com/512/3135/3135679.png",
-                    "sizes": "192x192",
-                    "type": "image/png"
-                },
-                {
-                    "src": "https://cdn-icons-png.flaticon.com/512/3135/3135679.png",
-                    "sizes": "512x512",
-                    "type": "image/png",
-                    "purpose": "any maskable"
-                }
-            ]
+            "icons": [{ "src": new URL('Money02.PNG', location.href).href, "sizes": "360x360", "type": "image/png" }]
         };
 
         const manifestBlob = new Blob([JSON.stringify(pwaManifest)], {type: 'application/json'});
@@ -11029,6 +11051,10 @@ button[class*="bg-[#00F5D4]"],button[class*="bg-[#06D6A0]"]{background:var(--rp-
         const formatDateToInput = (d) => { if (!d) return ''; const year = d.getFullYear(); const month = String(d.getMonth() + 1).padStart(2, '0'); const day = String(d.getDate()).padStart(2, '0'); return `${year}-${month}-${day}`; };
         const formatMoney = (num) => parseFloat(num || 0).toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
         const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+        // Category emoji are stored as typed; known ones are drawn with the matching model from icons-3d.webp.
+        const EMOJI_MODELS = new Map('moneybag 💰 🤑|cashfly 💸|plate 🍽 🍴|coffee ☕|cart 🛒|car 🚗 🚙 🚘|taxi 🚕 🚖|house 🏠 🏡|bulb 💡|phone 📱 📲|heart ❤ ♥ 💖 💗 💓|gradcap 🎓|gift 🎁|plane ✈ 🛫 🛬|game 🎮 🕹|rice 🍚|noodle 🍜|pizza 🍕|burger 🍔|salad 🥗|cake 🍰|apple 🍎|soda 🥤|boba 🧋|beer 🍺 🍻|expense 🛍|shirt 👕 👚|shoe 👟|lipstick 💄|ring 💍|headphone 🎧|building 🏢|key 🔑 🗝|tools 🛠 🔧 🔨 ⚒ 🧰|drop 💧 💦|globe 🌐 🌍 🌎 🌏|broom 🧹|fuel ⛽|bus 🚌 🚍|train 🚆 🚇 🚊 🚉 🚈|moto 🏍 🛵|bed 🏨 🛏 🛌|family 👨‍👩‍👧‍👦 👨‍👩‍👧 👨‍👩‍👦 👪|baby 👶|granny 👵|dog 🐶 🐕|cat 🐱 🐈|hospital 🏥|pill 💊|tooth 🦷|gym 🏋|books 📚|movie 🎬|music 🎵 🎶|lotus 🙏 🪷|cash 💵 💴 💶 💷|card 💳|bank 🏦|gem 💎|laptop 💻|shop 🏪|box 📦|coin 🪙|lifebuoy 🛟|pig 🐷 🐖|invest 📈 💹 📊|reserveShield 🛡|receipt 🧾 📄 📃|briefcase 💼|target 🎯|savingSprout 🌱 🪴 🌳|tag 🏷|calendar 📅 📆 🗓|camera 📷 📸|mic 🎙 🎤|list 📋 📝|pencil ✏|gear ⚙|fire 🔥|wallet 👛|trash 🗑|moon 🌙|sun ☀ 🌞|scales ⚖|warning ⚠|ok ✅|info ℹ|search 🔍 🔎|wand 🪄'.split('|').flatMap(row => { const [model, ...emoji] = row.split(' '); return emoji.map(e => [e, model]); }));
+        const emojiModel = emoji => EMOJI_MODELS.get(String(emoji ?? '').trim().replace(/\uFE0F|[\u{1F3FB}-\u{1F3FF}]|\u200D[\u2640\u2642]/gu, ''));
+        const emojiIcon = emoji => { const model = emojiModel(emoji); return model ? `<i class="i3d i3d-${model}" aria-hidden="true"></i>` : `<span class="mm3d-glyph">${escapeHtml(emoji)}</span>`; };
         const escAttr = value => escapeHtml(JSON.stringify(String(value ?? '')).slice(1,-1).replace(/'/g, "\\u0027"));
         const signedAmount = t => (t.IsDeduct ? -1 : 1) * Number(t.Amount);
         // Saving withdrawals represent direct spending from an earmarked goal in this app.
@@ -11160,12 +11186,12 @@ button[class*="bg-[#00F5D4]"],button[class*="bg-[#06D6A0]"]{background:var(--rp-
 
             if (isDark) {
                 document.documentElement.classList.add('dark');
-                if(themeIconMobile) themeIconMobile.classList.replace('ph-moon', 'ph-sun');
-                if(themeIconDesktop) themeIconDesktop.classList.replace('ph-moon', 'ph-sun');
+                if(themeIconMobile) themeIconMobile.classList.replace('i3d-moon', 'i3d-sun');
+                if(themeIconDesktop) themeIconDesktop.classList.replace('i3d-moon', 'i3d-sun');
             } else {
                 document.documentElement.classList.remove('dark');
-                if(themeIconMobile) themeIconMobile.classList.replace('ph-sun', 'ph-moon');
-                if(themeIconDesktop) themeIconDesktop.classList.replace('ph-sun', 'ph-moon');
+                if(themeIconMobile) themeIconMobile.classList.replace('i3d-sun', 'i3d-moon');
+                if(themeIconDesktop) themeIconDesktop.classList.replace('i3d-sun', 'i3d-moon');
             }
             const themeMeta=document.querySelector('meta[name="theme-color"]');
             if(themeMeta)themeMeta.content=isDark?'#0c0e1b':'#f3f5ff';
@@ -11327,8 +11353,10 @@ button[class*="bg-[#00F5D4]"],button[class*="bg-[#06D6A0]"]{background:var(--rp-
         document.body.addEventListener('click', (e) => { const clickable = e.target.closest('button, .retro-btn, .nav-btn, .transaction-item, .retro-card, .calendar-day'); if (clickable) vibrate(15); });
 
         const showToast = (msg, type = 'success', duration = 3500) => {
-            $('toast-message').textContent = msg;
-            ui.toastIcon.className = type === 'error' ? "ph-fill ph-warning-circle text-[#EF476F] text-2xl" : type === 'info' ? "ph-fill ph-info text-[#4361EE] text-2xl" : "ph-fill ph-check-circle text-[#06D6A0] text-2xl";
+            // A message that opens with a known emoji shows that model as the toast icon.
+            const [lead] = String(msg).split(' ', 1), model = emojiModel(lead);
+            $('toast-message').textContent = model ? String(msg).slice(lead.length + 1) : msg;
+            ui.toastIcon.className = 'i3d i3d-' + (model || (type === 'error' ? 'err' : type === 'info' ? 'info' : 'ok'));
             ui.toast.classList.remove('opacity-0', 'translate-y-[-20px]');
             if (type === 'error') vibrate([50, 50, 50]); else vibrate([20, 50, 20]);
             // FIX 7: ยกเลิก timer เดิมก่อนตั้งใหม่ ป้องกัน toast หายก่อนเวลา
@@ -11580,7 +11608,7 @@ button[class*="bg-[#00F5D4]"],button[class*="bg-[#06D6A0]"]{background:var(--rp-
                 <div class="text-right"><p class="font-black font-mono-num text-lg ${colors.expense}">฿${formatMoney(total)}</p><p class="text-[10px] text-[var(--text-muted)]">รวม</p></div>
             </div>`;
             const rows = slipReview.items.map((item, idx) => {
-                const chips = expenseCats.map(c => `<button type="button" class="slip-chip ${c.Name === item.category ? 'is-active' : ''}" data-act="cat" data-idx="${idx}" data-cat="${escapeHtml(c.Name)}">${escapeHtml(c.Emoji || '')} ${escapeHtml(c.Name)}</button>`).join('');
+                const chips = expenseCats.map(c => `<button type="button" class="slip-chip ${c.Name === item.category ? 'is-active' : ''}" data-act="cat" data-idx="${idx}" data-cat="${escapeHtml(c.Name)}">${c.Emoji ? emojiIcon(c.Emoji) : ''} ${escapeHtml(c.Name)}</button>`).join('');
                 const warn = item.duplicateOf ? '<p class="slip-warn">อาจซ้ำกับรายการที่บันทึกไว้แล้ว (ยอดและเวลาตรงกัน)</p>' : !item.amount ? '<p class="slip-warn">อ่านยอดเงินไม่ได้ กรุณากรอกเอง</p>' : !item.dateFound ? '<p class="slip-warn">อ่านวันที่ไม่ได้ ใช้วันนี้แทน กรุณาตรวจสอบ</p>' : '';
                 return `<div class="slip-item ${item.enabled ? '' : 'is-off'}" data-idx="${idx}">
                     <div class="slip-row">
@@ -11936,7 +11964,7 @@ button[class*="bg-[#00F5D4]"],button[class*="bg-[#06D6A0]"]{background:var(--rp-
                 const deductLabel = t.IsDeduct ? '<span class="text-[10px] font-bold text-red-500 bg-red-100/10 px-1 border border-red-500 rounded ml-2 uppercase">ถอน</span>' : '';
                 const cColor = typeColors[t.Type] || defaultColor || 'text-[var(--text-main)]';
                 
-                return `<div class="retro-card p-3 flex items-center justify-between transaction-item cursor-pointer hover:bg-[var(--card-bg)] bg-[var(--card-alt)] mb-2 border-[var(--border-dark)]/50 border" data-id="${escapeHtml(t.ID)}"><div class="flex items-center gap-3"><div class="text-xl w-10 h-10 rounded-lg bg-[var(--card-bg)] border-2 border-[var(--border-dark)] flex items-center justify-center shadow-[1px_1px_0_0_var(--shadow-color)] mm3d-icon" data-type="${escapeHtml(t.Type || cat.Type || '')}"><span class="mm3d-glyph">${escapeHtml(cat.Emoji)}</span></div><div><p class="font-bold text-[var(--text-main)] text-sm flex items-center">${escapeHtml(t.Category)} ${deductLabel}</p><p class="text-[10px] font-bold text-[var(--text-muted)] uppercase">${date.getDate()} ${date.toLocaleString('th-TH', { month: 'short', year: '2-digit' })} ${escapeHtml(t.Description ? '• ' + t.Description : '')}</p></div></div><span class="font-black font-mono-num ${cColor}">${formatMoney(t.Amount)}</span></div>`;
+                return `<div class="retro-card p-3 flex items-center justify-between transaction-item cursor-pointer hover:bg-[var(--card-bg)] bg-[var(--card-alt)] mb-2 border-[var(--border-dark)]/50 border" data-id="${escapeHtml(t.ID)}"><div class="flex items-center gap-3"><div class="text-xl w-10 h-10 rounded-lg bg-[var(--card-bg)] border-2 border-[var(--border-dark)] flex items-center justify-center shadow-[1px_1px_0_0_var(--shadow-color)] mm3d-icon" data-type="${escapeHtml(t.Type || cat.Type || '')}">${emojiIcon(cat.Emoji)}</div><div><p class="font-bold text-[var(--text-main)] text-sm flex items-center">${escapeHtml(t.Category)} ${deductLabel}</p><p class="text-[10px] font-bold text-[var(--text-muted)] uppercase">${date.getDate()} ${date.toLocaleString('th-TH', { month: 'short', year: '2-digit' })} ${escapeHtml(t.Description ? '• ' + t.Description : '')}</p></div></div><span class="font-black font-mono-num ${cColor}">${formatMoney(t.Amount)}</span></div>`;
             }).join('') : '<p class="text-center font-bold text-[var(--text-muted)] py-4 border-2 border-dashed border-[var(--border-dark)]/30 rounded bg-[var(--card-alt)]">ไม่มีรายการ</p>';
         };
 
@@ -11984,7 +12012,7 @@ button[class*="bg-[#00F5D4]"],button[class*="bg-[#06D6A0]"]{background:var(--rp-
           }
           const due = plan.targetDate ? '<p class="goal-detail-note">วันเป้าหมาย: ' + plan.targetDate.toLocaleDateString('th-TH', { day: 'numeric', month: 'short', year: 'numeric' }) + '</p>' : '';
           const actions = [100, 500, ''].map(amount => '<button type="button" class="goal-save-btn" onclick="openGoalSaving(\'' + escAttr(goalName) + '\'' + (amount ? ',' + amount : '') + ')">' + (amount ? amount + ' บาท' : 'ระบุเอง') + '</button>').join('');
-          setText('summary-details-modal-title', '🎯 ' + goalName);
+          $('summary-details-modal-title').innerHTML = emojiIcon('🎯') + ' ' + escapeHtml(goalName);
           const summary = `<section class="goal-detail-summary">
             <div class="goal-detail-total"><span>ยอดออมถึงวันนี้</span><strong>${formatMoney(plan.netSaved)} <small>/ ${plan.validTarget ? formatMoney(plan.targetAmount) : '—'} ฿</small></strong></div>
             <div class="goal-detail-track"><div style="width:${plan.percent}%"></div></div>
@@ -11999,7 +12027,7 @@ button[class*="bg-[#00F5D4]"],button[class*="bg-[#06D6A0]"]{background:var(--rp-
               ? '<span class="text-[10px] font-bold text-white bg-[#EF476F] px-1.5 py-0.5 rounded ml-1 uppercase">ถอนใช้</span>'
               : '<span class="text-[10px] font-bold text-[#1E1E24] bg-[#FFD166] px-1.5 py-0.5 rounded ml-1 uppercase">ออม</span>';
             return `<div class="retro-card p-3 flex items-center justify-between transaction-item cursor-pointer hover:bg-[var(--card-bg)] bg-[var(--card-alt)] mb-2 border-[var(--border-dark)]/50 border" data-id="${escapeHtml(t.ID)}">
-              <div class="flex items-center gap-3"><div class="text-xl w-10 h-10 rounded-lg bg-[var(--card-bg)] border-2 border-[var(--border-dark)] flex items-center justify-center shadow-[1px_1px_0_0_var(--shadow-color)]">${isWithdrawal ? '💸' : '🎯'}</div>
+              <div class="flex items-center gap-3"><div class="text-xl w-10 h-10 rounded-lg bg-[var(--card-bg)] border-2 border-[var(--border-dark)] flex items-center justify-center shadow-[1px_1px_0_0_var(--shadow-color)] mm3d-icon" data-type="${isWithdrawal ? 'Expense' : 'Saving'}">${emojiIcon(isWithdrawal ? '💸' : '🎯')}</div>
                 <div><p class="font-bold text-[var(--text-main)] text-sm flex items-center">${escapeHtml(t.Category)}${badge}</p><p class="text-[10px] font-bold text-[var(--text-muted)] uppercase">${date.getDate()} ${date.toLocaleString('th-TH', { month: 'short', year: '2-digit' })} ${escapeHtml(t.Description ? '• ' + t.Description : '')}</p></div>
               </div><span class="font-black font-mono-num ${amountColor}">${isWithdrawal ? '-' : '+'}${formatMoney(t.Amount)}</span>
             </div>`;
@@ -12064,7 +12092,7 @@ button[class*="bg-[#00F5D4]"],button[class*="bg-[#06D6A0]"]{background:var(--rp-
             } else {
                 ui.investmentPortfolioList.innerHTML = Object.entries(grouped).sort(([,a], [,b]) => b - a).map(([name, amount]) => {
                     const cat = state.categories.find(c => c.Name === name) || { Emoji: '💹' };
-                    return `<div class="retro-card p-3 flex justify-between items-center bg-[var(--card-alt)] cursor-pointer hover:bg-[var(--card-bg)] transition-colors border border-[var(--border-dark)]/30" onclick="showCumulativeInvestmentDetails('${escAttr(name)}')"><div class="flex items-center gap-3 text-[var(--text-main)] font-bold"><span class="text-xl bg-[var(--card-bg)] w-8 h-8 flex items-center justify-center rounded border border-[var(--border-dark)]/50 mm3d-icon" data-type="${escapeHtml(cat.Type || 'Investment')}"><span class="mm3d-glyph">${escapeHtml(cat.Emoji)}</span></span><span>${escapeHtml(name)}</span></div><span class="font-black text-[#8338EC] font-mono-num">${formatMoney(amount)}</span></div>`;
+                    return `<div class="retro-card p-3 flex justify-between items-center bg-[var(--card-alt)] cursor-pointer hover:bg-[var(--card-bg)] transition-colors border border-[var(--border-dark)]/30" onclick="showCumulativeInvestmentDetails('${escAttr(name)}')"><div class="flex items-center gap-3 text-[var(--text-main)] font-bold"><span class="text-xl bg-[var(--card-bg)] w-8 h-8 flex items-center justify-center rounded border border-[var(--border-dark)]/50 mm3d-icon" data-type="${escapeHtml(cat.Type || 'Investment')}">${emojiIcon(cat.Emoji)}</span><span>${escapeHtml(name)}</span></div><span class="font-black text-[#8338EC] font-mono-num">${formatMoney(amount)}</span></div>`;
                 }).join('');
             }
             animateValue(ui.investmentPortfolioTotal, 0, total, 1000);
@@ -12082,12 +12110,12 @@ button[class*="bg-[#00F5D4]"],button[class*="bg-[#06D6A0]"]{background:var(--rp-
             container.innerHTML = sorted.map(([catName, amount]) => {
                 const cat = state.categories.find(c => c.Name === catName) || { Emoji: '💸' };
                 const percent = (amount / total) * 100;
-                return `<div class="flex flex-col space-y-1 bg-[var(--card-alt)] p-3 rounded-lg border border-[var(--border-dark)]/30 hover:border-[var(--border-dark)] transition-colors"><div class="flex justify-between items-center text-sm"><div class="flex items-center gap-2 font-bold"><span class="text-lg bg-[var(--card-bg)] w-8 h-8 rounded flex items-center justify-center border border-[var(--border-dark)]/50 mm3d-icon" data-type="${escapeHtml(cat.Type || 'Expense')}"><span class="mm3d-glyph">${escapeHtml(cat.Emoji)}</span></span><span class="text-[var(--text-main)] uppercase">${escapeHtml(catName)}</span></div><div class="text-right"><p class="font-black text-[#EF476F] font-mono-num">${formatMoney(amount)} ฿</p></div></div><div class="flex items-center gap-2 mt-1.5"><div class="w-full bg-[var(--card-bg)] h-2 rounded-full border border-[var(--border-dark)] overflow-hidden"><div class="bg-[#EF476F] h-full" style="width: ${percent}%"></div></div><span class="text-[10px] font-bold text-[var(--text-muted)] w-8 text-right font-mono-num">${percent.toFixed(1)}%</span></div></div>`;
+                return `<div class="flex flex-col space-y-1 bg-[var(--card-alt)] p-3 rounded-lg border border-[var(--border-dark)]/30 hover:border-[var(--border-dark)] transition-colors"><div class="flex justify-between items-center text-sm"><div class="flex items-center gap-2 font-bold"><span class="text-lg bg-[var(--card-bg)] w-8 h-8 rounded flex items-center justify-center border border-[var(--border-dark)]/50 mm3d-icon" data-type="${escapeHtml(cat.Type || 'Expense')}">${emojiIcon(cat.Emoji)}</span><span class="text-[var(--text-main)] uppercase">${escapeHtml(catName)}</span></div><div class="text-right"><p class="font-black text-[#EF476F] font-mono-num">${formatMoney(amount)} ฿</p></div></div><div class="flex items-center gap-2 mt-1.5"><div class="w-full bg-[var(--card-bg)] h-2 rounded-full border border-[var(--border-dark)] overflow-hidden"><div class="bg-[#EF476F] h-full" style="width: ${percent}%"></div></div><span class="text-[10px] font-bold text-[var(--text-muted)] w-8 text-right font-mono-num">${percent.toFixed(1)}%</span></div></div>`;
             }).join('');
         };
 
         const renderTransactionsList = (transactions) => {
-            if(!transactions || transactions.length === 0) { ui.lists.trans.innerHTML = `<div class="text-center py-12 text-[var(--text-muted)] font-bold bg-[var(--card-bg)] border-2 border-dashed border-[var(--border-dark)] rounded-xl shadow-[4px_4px_0px_0px_var(--shadow-color)]"><i class="ph-fill ph-receipt text-4xl mb-2 opacity-50 block"></i>ไม่พบรายการในรอบบิลนี้</div>`; return; }
+            if(!transactions || transactions.length === 0) { ui.lists.trans.innerHTML = `<div class="text-center py-12 text-[var(--text-muted)] font-bold bg-[var(--card-bg)] border-2 border-dashed border-[var(--border-dark)] rounded-xl shadow-[4px_4px_0px_0px_var(--shadow-color)]"><i class="i3d i3d-receipt i3d-hero mb-2" aria-hidden="true"></i>ไม่พบรายการในรอบบิลนี้</div>`; return; }
             
             const sorted = [...transactions].sort((a, b) => getLocalDate(b.Date) - getLocalDate(a.Date));
             const signs = { 'Income': '+', 'Expense': '-', 'Saving': '', 'Investment': '', 'FreeCashFlow': '' };
@@ -12115,7 +12143,7 @@ button[class*="bg-[#00F5D4]"],button[class*="bg-[#06D6A0]"]{background:var(--rp-
                 const earned = g.items.filter(t => t.Type === 'Income').reduce((sum, t) => sum + (parseFloat(t.Amount) || 0), 0);
                 const totals = [spent ? `(฿${formatMoney(spent)})` : '', earned ? `<span class="${colors.income}">+฿${formatMoney(earned)}</span>` : ''].filter(Boolean).join(' ');
                 const rows = g.items.map(t => {
-                    const cat = state.categories.find(c => c.Name === t.Category) || { Emoji: '📄' };
+                    const cat = state.categories.find(c => c.Name === t.Category) || { Emoji: t.Type === 'Saving' ? '🎯' : '📄' };
                     const date = getLocalDate(t.Date); const isSelected = state.selectedTransactionIds.has(t.ID);
                     const deductLabel = t.IsDeduct ? '<span class="text-[10px] font-bold text-red-500 bg-red-100/10 px-1.5 py-0.5 border border-red-500 rounded ml-2 uppercase">ถอน</span>' : '';
                     const title = t.Description || t.Category;
@@ -12124,7 +12152,7 @@ button[class*="bg-[#00F5D4]"],button[class*="bg-[#06D6A0]"]{background:var(--rp-
                     return `<div class="p-3 md:p-4 flex items-center justify-between gap-3 transaction-item cursor-pointer ${isSelected ? 'border-[#4361EE] bg-blue-50/10 shadow-[0px_0px_0px_2px_#4361EE]' : ''}" data-id="${escapeHtml(t.ID)}">
                         <div class="flex items-center gap-3 md:gap-4 min-w-0">
                             ${state.isSelectMode ? `<div class="w-5 h-5 rounded border-2 ${isSelected ? 'bg-[#4361EE] border-[#4361EE]' : 'border-[var(--border-dark)] bg-[var(--card-bg)]'} flex items-center justify-center shrink-0"><i class="ph-bold ph-check text-white text-xs ${isSelected ? '' : 'hidden'}"></i></div>` : ''}
-                            <div class="text-2xl w-12 h-12 rounded-xl bg-[var(--card-alt)] border-2 border-[var(--border-dark)] flex items-center justify-center shrink-0 mm3d-icon" data-type="${escapeHtml(t.Type || cat.Type || '')}"><span class="mm3d-glyph">${escapeHtml(cat.Emoji)}</span></div>
+                            <div class="text-2xl w-12 h-12 rounded-xl bg-[var(--card-alt)] border-2 border-[var(--border-dark)] flex items-center justify-center shrink-0 mm3d-icon" data-type="${escapeHtml(t.Type || cat.Type || '')}">${emojiIcon(cat.Emoji)}</div>
                             <div class="min-w-0">
                                 <p class="font-bold text-[var(--text-main)] flex items-center text-sm md:text-base"><span class="truncate">${escapeHtml(title)}</span>${deductLabel}</p>
                                 <p class="text-[11px] md:text-xs text-[var(--text-muted)] truncate mt-0.5">${escapeHtml(t.Category)}</p>
@@ -12192,9 +12220,9 @@ button[class*="bg-[#00F5D4]"],button[class*="bg-[#06D6A0]"]{background:var(--rp-
                 setText('summary-details-modal-title', type);
                 const colorMap = { 'Income': colors.income, 'Expense': colors.expense, 'Saving': colors.saving, 'Investment': colors.investment, 'FreeCashFlow': colors.fcf };
                 $('summary-details-list').innerHTML = trans.length ? trans.map(t => {
-                    const cat = state.categories.find(c => c.Name === t.Category) || { Emoji: '📄' }; const date = getLocalDate(t.Date);
+                    const cat = state.categories.find(c => c.Name === t.Category) || { Emoji: t.Type === 'Saving' ? '🎯' : '📄' }; const date = getLocalDate(t.Date);
                     const deductLabel = t.IsDeduct ? '<span class="text-[10px] font-bold text-red-500 bg-red-100/10 px-1 border border-red-500 rounded ml-2 uppercase">ถอน</span>' : '';
-                    return `<div class="retro-card p-3 flex items-center justify-between transaction-item bg-[var(--card-bg)] mb-2" data-id="${escapeHtml(t.ID)}"><div class="flex items-center gap-3"><div class="text-xl w-10 h-10 rounded-lg bg-[var(--card-alt)] border-2 border-[var(--border-dark)] flex items-center justify-center shadow-[1px_1px_0_0_var(--shadow-color)] mm3d-icon" data-type="${escapeHtml(t.Type || cat.Type || '')}"><span class="mm3d-glyph">${escapeHtml(cat.Emoji)}</span></div><div><p class="font-bold text-[var(--text-main)] flex items-center text-sm">${escapeHtml(t.Category)} ${deductLabel}</p><p class="text-[10px] font-bold text-[var(--text-muted)] uppercase">${date.getDate()} ${date.toLocaleString('th-TH', { month: 'short' })} ${escapeHtml(t.Description ? '• ' + t.Description : '')}</p></div></div><span class="font-black font-mono-num ${colorMap[type] || 'text-[var(--text-main)]'}">${formatMoney(t.Amount)}</span></div>`;
+                    return `<div class="retro-card p-3 flex items-center justify-between transaction-item bg-[var(--card-bg)] mb-2" data-id="${escapeHtml(t.ID)}"><div class="flex items-center gap-3"><div class="text-xl w-10 h-10 rounded-lg bg-[var(--card-alt)] border-2 border-[var(--border-dark)] flex items-center justify-center shadow-[1px_1px_0_0_var(--shadow-color)] mm3d-icon" data-type="${escapeHtml(t.Type || cat.Type || '')}">${emojiIcon(cat.Emoji)}</div><div><p class="font-bold text-[var(--text-main)] flex items-center text-sm">${escapeHtml(t.Category)} ${deductLabel}</p><p class="text-[10px] font-bold text-[var(--text-muted)] uppercase">${date.getDate()} ${date.toLocaleString('th-TH', { month: 'short' })} ${escapeHtml(t.Description ? '• ' + t.Description : '')}</p></div></div><span class="font-black font-mono-num ${colorMap[type] || 'text-[var(--text-main)]'}">${formatMoney(t.Amount)}</span></div>`;
                 }).join('') : '<p class="text-center font-bold text-[var(--text-muted)] py-4 border-2 border-dashed border-[var(--border-dark)]/30 rounded bg-[var(--card-alt)]">ไม่มีรายการ</p>';
                 modalControls['summary-details-modal'].open();
             });
@@ -12207,7 +12235,7 @@ button[class*="bg-[#00F5D4]"],button[class*="bg-[#06D6A0]"]{background:var(--rp-
              setText('summary-details-modal-title', "พอร์ตลงทุนรวม");
              $('summary-details-list').innerHTML = Object.keys(grouped).length ? Object.entries(grouped).sort(([,a],[,b]) => b-a).map(([name, amount]) => {
                     const cat = state.categories.find(c => c.Name === name) || { Emoji: '📈' };
-                    return `<div class="retro-card p-3 flex justify-between items-center bg-[var(--card-bg)] mb-2"><div class="flex items-center gap-3"><div class="text-xl w-10 h-10 rounded-lg bg-[var(--card-alt)] border-2 border-[var(--border-dark)] flex items-center justify-center shadow-[1px_1px_0_0_var(--shadow-color)] mm3d-icon" data-type="${escapeHtml(cat.Type || 'Investment')}"><span class="mm3d-glyph">${escapeHtml(cat.Emoji)}</span></div><span class="font-bold text-[var(--text-main)]">${escapeHtml(name)}</span></div><span class="font-black font-mono-num ${colors.investment}">${formatMoney(amount)}</span></div>`;
+                    return `<div class="retro-card p-3 flex justify-between items-center bg-[var(--card-bg)] mb-2"><div class="flex items-center gap-3"><div class="text-xl w-10 h-10 rounded-lg bg-[var(--card-alt)] border-2 border-[var(--border-dark)] flex items-center justify-center shadow-[1px_1px_0_0_var(--shadow-color)] mm3d-icon" data-type="${escapeHtml(cat.Type || 'Investment')}">${emojiIcon(cat.Emoji)}</div><span class="font-bold text-[var(--text-main)]">${escapeHtml(name)}</span></div><span class="font-black font-mono-num ${colors.investment}">${formatMoney(amount)}</span></div>`;
                 }).join('') : '<p class="text-center font-bold text-[var(--text-muted)] py-4 border-2 border-dashed border-[var(--border-dark)]/30 rounded bg-[var(--card-alt)]">ยังไม่มีการลงทุน</p>';
              modalControls['summary-details-modal'].open();
         });
@@ -12221,9 +12249,9 @@ button[class*="bg-[#00F5D4]"],button[class*="bg-[#06D6A0]"]{background:var(--rp-
             setText('day-details-modal-title', d.toLocaleDateString('th-TH', {weekday:'short', day:'numeric', month:'short', year:'numeric'}));
             const colorMap = { 'Income': colors.income, 'Expense': colors.expense, 'Saving': colors.saving, 'Investment': colors.investment, 'FreeCashFlow': colors.fcf };
             $('day-details-list').innerHTML = trans.length ? trans.map(t => {
-                const cat = state.categories.find(c => c.Name === t.Category) || { Emoji: '📄' };
+                const cat = state.categories.find(c => c.Name === t.Category) || { Emoji: t.Type === 'Saving' ? '🎯' : '📄' };
                 const deductLabel = t.IsDeduct ? '<span class="text-[10px] font-bold text-red-500 bg-red-100/10 px-1 border border-red-500 rounded ml-2 uppercase">ถอน</span>' : '';
-                return `<div class="retro-card p-3 flex items-center justify-between transaction-item cursor-pointer hover:bg-[var(--card-bg)] bg-[var(--card-bg)] mb-2" data-id="${escapeHtml(t.ID)}"><div class="flex items-center gap-3"><div class="text-xl w-10 h-10 rounded-lg bg-[var(--card-alt)] border-2 border-[var(--border-dark)] flex items-center justify-center shadow-[1px_1px_0_0_var(--shadow-color)] mm3d-icon" data-type="${escapeHtml(t.Type || cat.Type || '')}"><span class="mm3d-glyph">${escapeHtml(cat.Emoji)}</span></div><div><p class="font-bold text-[var(--text-main)] text-sm">${escapeHtml(t.Category)}${deductLabel}</p><p class="text-[10px] font-bold text-[var(--text-muted)] uppercase">${d.getDate()} ${d.toLocaleString('th-TH', { month: 'short' })} ${escapeHtml(t.Description ? '• ' + t.Description : '')}</p></div></div><span class="font-black font-mono-num ${colorMap[t.Type] || 'text-[var(--text-main)]'}">${formatMoney(t.Amount)}</span></div>`;
+                return `<div class="retro-card p-3 flex items-center justify-between transaction-item cursor-pointer hover:bg-[var(--card-bg)] bg-[var(--card-bg)] mb-2" data-id="${escapeHtml(t.ID)}"><div class="flex items-center gap-3"><div class="text-xl w-10 h-10 rounded-lg bg-[var(--card-alt)] border-2 border-[var(--border-dark)] flex items-center justify-center shadow-[1px_1px_0_0_var(--shadow-color)] mm3d-icon" data-type="${escapeHtml(t.Type || cat.Type || '')}">${emojiIcon(cat.Emoji)}</div><div><p class="font-bold text-[var(--text-main)] text-sm">${escapeHtml(t.Category)}${deductLabel}</p><p class="text-[10px] font-bold text-[var(--text-muted)] uppercase">${d.getDate()} ${d.toLocaleString('th-TH', { month: 'short' })} ${escapeHtml(t.Description ? '• ' + t.Description : '')}</p></div></div><span class="font-black font-mono-num ${colorMap[t.Type] || 'text-[var(--text-main)]'}">${formatMoney(t.Amount)}</span></div>`;
             }).join('') : '<p class="text-center font-bold text-[var(--text-muted)] py-4 border-2 border-dashed border-[var(--border-dark)]/30 rounded bg-[var(--card-alt)]">ไม่มีรายการ</p>';
             modalControls['day-details-modal'].open();
         };
@@ -12287,7 +12315,7 @@ button[class*="bg-[#00F5D4]"],button[class*="bg-[#06D6A0]"]{background:var(--rp-
                 content.innerHTML = state.categories.map(c => `
                     <div class="retro-card bg-[var(--card-bg)] p-3 flex justify-between items-center mb-2 border border-[var(--border-dark)]/30">
                         <div class="font-bold text-[var(--text-main)] truncate mr-2">
-                            <span class="mm3d-icon mm3d-icon-sm" data-type="${escapeHtml(c.Type)}"><span class="mm3d-glyph">${escapeHtml(c.Emoji)}</span></span><span class="align-middle ml-2">${escapeHtml(c.Name)}</span> 
+                            <span class="mm3d-icon mm3d-icon-sm" data-type="${escapeHtml(c.Type)}">${emojiIcon(c.Emoji)}</span><span class="align-middle ml-2">${escapeHtml(c.Name)}</span> 
                             <span class="text-[10px] text-[var(--text-muted)] uppercase ml-1 border border-[var(--border-dark)]/30 px-1.5 py-0.5 rounded bg-[var(--card-alt)]">(${escapeHtml(c.Type)})</span>
                         </div>
                         <div class="flex gap-2 shrink-0">
@@ -12485,7 +12513,7 @@ button[class*="bg-[#00F5D4]"],button[class*="bg-[#06D6A0]"]{background:var(--rp-
             if(!legend){legend=document.createElement('div');legend.id='expense-readable-legend';holder.after(legend);}
             canvas.setAttribute('role','img');canvas.setAttribute('aria-label',`สัดส่วนรายจ่ายรวม ${formatMoney(total)} บาท รายละเอียดอยู่ใต้กราฟ`);
             canvas.style.display=total?'block':'none';
-            legend.innerHTML=total?`<div class="chart-list-heading"><span>หมวดหมู่</span><span>ยอดเงิน · สัดส่วน</span></div><ol class="chart-category-list">${rows.map(([name,amount],i)=>`<li><span class="chart-category-name"><i style="background:${chartPalette[i%chartPalette.length]}"></i><span>${escapeHtml(name||'ไม่ระบุหมวดหมู่')}</span></span><span class="chart-category-value">${formatMoney(amount)} <small>${(amount/total*100).toFixed(1)}%</small></span></li>`).join('')}</ol><p class="chart-hint">ยอดรวมของรอบบิลที่เลือก · เลื่อนดูหมวดหมู่เพิ่มเติมได้</p>`:'<div class="chart-empty"><i class="ph-bold ph-chart-donut"></i><strong>ยังไม่มีรายจ่ายในรอบนี้</strong><span>เมื่อบันทึกรายจ่าย สัดส่วนจะแสดงที่นี่</span></div>';
+            legend.innerHTML=total?`<div class="chart-list-heading"><span>หมวดหมู่</span><span>ยอดเงิน · สัดส่วน</span></div><ol class="chart-category-list">${rows.map(([name,amount],i)=>`<li><span class="chart-category-name"><i style="background:${chartPalette[i%chartPalette.length]}"></i><span>${escapeHtml(name||'ไม่ระบุหมวดหมู่')}</span></span><span class="chart-category-value">${formatMoney(amount)} <small>${(amount/total*100).toFixed(1)}%</small></span></li>`).join('')}</ol><p class="chart-hint">ยอดรวมของรอบบิลที่เลือก · เลื่อนดูหมวดหมู่เพิ่มเติมได้</p>`:'<div class="chart-empty"><i class="i3d i3d-pie i3d-hero" aria-hidden="true"></i><strong>ยังไม่มีรายจ่ายในรอบนี้</strong><span>เมื่อบันทึกรายจ่าย สัดส่วนจะแสดงที่นี่</span></div>';
             holder.style.display=total?'flex':'none';
             if(!total){state.charts.expense=null;return;}
             const center={id:'expenseCenter',afterDraw(chart){
@@ -12640,7 +12668,7 @@ button[class*="bg-[#00F5D4]"],button[class*="bg-[#06D6A0]"]{background:var(--rp-
             if(invListEl) {
                 invListEl.innerHTML = sortedInv.length ? sortedInv.map(([name, amount]) => {
                     const cat = state.categories.find(c => c.Name === name) || { Emoji: '💹' }; const percent = invTotal > 0 ? Math.max(0,Math.min(100,(amount / invTotal) * 100)) : 0;
-                    return `<div class="flex flex-col space-y-1 bg-[var(--card-bg)] p-3 rounded-lg border border-[var(--border-dark)]/30 hover:border-[var(--border-dark)] transition-colors mb-3 cursor-pointer" onclick="showYearlyInvestmentDetails('${escAttr(name)}', '${escAttr(periodLabelForModal)}')"><div class="flex justify-between items-center text-sm"><div class="flex items-center gap-2 font-bold"><span class="text-xl bg-[var(--card-alt)] w-8 h-8 rounded border border-[var(--border-dark)]/50 flex items-center justify-center mm3d-icon" data-type="${escapeHtml(cat.Type || 'Investment')}"><span class="mm3d-glyph">${escapeHtml(cat.Emoji)}</span></span><span class="text-[var(--text-main)]">${escapeHtml(name)}</span></div><div class="text-right"><p class="font-black text-[#8338EC] font-mono-num">${formatMoney(amount)}</p></div></div><div class="flex items-center gap-2 mt-1.5"><div class="w-full bg-[var(--card-alt)] h-2.5 rounded-full border border-[var(--border-dark)]/50 overflow-hidden"><div class="bg-[#8338EC] h-full" style="width: ${percent}%"></div></div><span class="text-[10px] font-bold text-[var(--text-muted)] w-8 text-right font-mono-num">${percent.toFixed(1)}%</span></div></div>`;
+                    return `<div class="flex flex-col space-y-1 bg-[var(--card-bg)] p-3 rounded-lg border border-[var(--border-dark)]/30 hover:border-[var(--border-dark)] transition-colors mb-3 cursor-pointer" onclick="showYearlyInvestmentDetails('${escAttr(name)}', '${escAttr(periodLabelForModal)}')"><div class="flex justify-between items-center text-sm"><div class="flex items-center gap-2 font-bold"><span class="text-xl bg-[var(--card-alt)] w-8 h-8 rounded border border-[var(--border-dark)]/50 flex items-center justify-center mm3d-icon" data-type="${escapeHtml(cat.Type || 'Investment')}">${emojiIcon(cat.Emoji)}</span><span class="text-[var(--text-main)]">${escapeHtml(name)}</span></div><div class="text-right"><p class="font-black text-[#8338EC] font-mono-num">${formatMoney(amount)}</p></div></div><div class="flex items-center gap-2 mt-1.5"><div class="w-full bg-[var(--card-alt)] h-2.5 rounded-full border border-[var(--border-dark)]/50 overflow-hidden"><div class="bg-[#8338EC] h-full" style="width: ${percent}%"></div></div><span class="text-[10px] font-bold text-[var(--text-muted)] w-8 text-right font-mono-num">${percent.toFixed(1)}%</span></div></div>`;
                 }).join('') : `<p class="text-center font-bold text-[var(--text-muted)] text-sm py-4 border-2 border-dashed border-[var(--border-dark)]/30 rounded-xl bg-[var(--card-alt)]">ไม่มีข้อมูลการลงทุนในช่วงนี้</p>`;
             }
             
@@ -13077,7 +13105,7 @@ button[class*="bg-[#00F5D4]"],button[class*="bg-[#06D6A0]"]{background:var(--rp-
                 suggestionsEl.innerHTML = recent.map(t => {
                     const catObj = state.categories.find(c => c.Name === t.Category) || { Emoji: '📝' };
                     return `<button type="button" class="autocomplete-chip flex items-center gap-1.5 bg-retro-alt border border-retro-border/70 rounded-full px-2.5 py-1 text-xs font-bold text-retro-text hover:border-[#4361EE] hover:bg-[#4361EE]/10 transition-all" data-desc="${escapeHtml(t.Description)}" data-cat="${escapeHtml(t.Category)}" data-type="${escapeHtml(t.Type)}">
-                        <span>${escapeHtml(catObj.Emoji)}</span><span>${escapeHtml(t.Description)}</span>
+                        ${emojiIcon(catObj.Emoji)}<span>${escapeHtml(t.Description)}</span>
                     </button>`;
                 }).join('');
                 suggestionsEl.classList.remove('hidden');
@@ -13124,7 +13152,7 @@ button[class*="bg-[#00F5D4]"],button[class*="bg-[#06D6A0]"]{background:var(--rp-
                 suggestedCategory = match.category;
                 suggestedType = match.type;
 
-                labelEl.textContent = `${catObj.Emoji} ${match.category}`;
+                labelEl.innerHTML = `${emojiIcon(catObj.Emoji)} ${escapeHtml(match.category)}`;
                 badgeEl.classList.remove('hidden');
             }, 300));
 
@@ -13206,8 +13234,8 @@ button[class*="bg-[#00F5D4]"],button[class*="bg-[#06D6A0]"]{background:var(--rp-
                 balEl?.parentNode?.after(statusEl);
             }
             statusEl.innerHTML = isComplete
-                ? `<p class="text-xs font-bold text-[#06D6A0] flex items-center gap-1 mt-1"><i class="ph-fill ph-check-circle"></i> ออมครบแล้ว สามารถถอนได้</p>`
-                : `<p class="text-xs font-bold text-[#EF476F] flex items-center gap-1 mt-1"><i class="ph-fill ph-warning-circle"></i> ยังไม่ครบเป้าหมาย ถอนได้ไม่เกินยอดคงเหลือ</p>`;
+                ? `<p class="text-xs font-bold text-[#06D6A0] flex items-center gap-1 mt-1"><i class="i3d i3d-ok" aria-hidden="true"></i> ออมครบแล้ว สามารถถอนได้</p>`
+                : `<p class="text-xs font-bold text-[#EF476F] flex items-center gap-1 mt-1"><i class="i3d i3d-err" aria-hidden="true"></i> ยังไม่ครบเป้าหมาย ถอนได้ไม่เกินยอดคงเหลือ</p>`;
         };
         $('saving-goal-select').addEventListener('change', updateGoalBalanceDisplay);
         
@@ -13462,9 +13490,9 @@ button[class*="bg-[#00F5D4]"],button[class*="bg-[#06D6A0]"]{background:var(--rp-
         const emojiInput=$('category-form-emoji'), emojiToggle=$('category-emoji-toggle'), emojiPicker=$('category-emoji-picker');
         $('category-emoji-group').innerHTML=Object.keys(categoryEmojiGroups).map(name=>`<option>${name}</option>`).join('');
         const renderCategoryEmojis=()=>{
-            $('category-emoji-grid').innerHTML=categoryEmojiGroups[$('category-emoji-group').value].split('|').map(item=>{const space=item.indexOf(' '),emoji=item.slice(0,space),label=item.slice(space+1);return `<button type="button" data-emoji="${emoji}" aria-label="${label}" title="${label}" aria-pressed="${emojiInput.value.trim()===emoji}">${emoji}</button>`;}).join('');
+            $('category-emoji-grid').innerHTML=categoryEmojiGroups[$('category-emoji-group').value].split('|').map(item=>{const space=item.indexOf(' '),emoji=item.slice(0,space),label=item.slice(space+1);return `<button type="button" data-emoji="${emoji}" aria-label="${label}" title="${label}" aria-pressed="${emojiInput.value.trim()===emoji}">${emojiIcon(emoji)}</button>`;}).join('');
         };
-        const syncCategoryEmoji=()=>{$('category-emoji-preview').textContent=emojiInput.value.trim()||'😊';};
+        const syncCategoryEmoji=()=>{$('category-emoji-preview').innerHTML=emojiIcon(emojiInput.value.trim()||'🏷️');};
         const resetCategoryEmojiPicker=()=>{emojiPicker.hidden=true;emojiToggle.setAttribute('aria-expanded','false');$('category-emoji-group').selectedIndex=0;syncCategoryEmoji();};
         emojiToggle.addEventListener('click',()=>{const opening=emojiPicker.hidden;emojiPicker.hidden=!opening;emojiToggle.setAttribute('aria-expanded',String(opening));if(opening){renderCategoryEmojis();$('category-emoji-group').focus();}});
         $('category-emoji-group').addEventListener('change',renderCategoryEmojis);
@@ -13607,7 +13635,7 @@ button[class*="bg-[#00F5D4]"],button[class*="bg-[#06D6A0]"]{background:var(--rp-
         const budgetStatus=r=>r.level===2?'เกิน '+formatMoney(-r.left)+' ฿':r.left===0?'ครบงบพอดี':'เหลือ '+formatMoney(r.left)+' ฿';
         const budgetRowHTML=r=>{
             const cat=expenseCategories().find(c=>c.Name===r.name);
-            return `<button type="button" class="budget-row" data-level="${r.level}" onclick="showBudgetCategory('${escAttr(r.name)}')"><span class="budget-line"><span class="mm3d-icon mm3d-icon-sm" data-type="Expense" aria-hidden="true"><span class="mm3d-glyph">${escapeHtml(cat?.Emoji||'💸')}</span></span><b>${escapeHtml(r.name)}</b><em>${budgetStatus(r)}</em></span><span class="budget-track" aria-hidden="true"><span class="budget-fill" style="width:${Math.min(100,r.percent)}%"></span></span><span class="budget-sub">ใช้ไป ${formatMoney(r.spent)} จาก ${formatMoney(r.amount)} ฿ · ${r.percent.toFixed(0)}%</span></button>`;
+            return `<button type="button" class="budget-row" data-level="${r.level}" onclick="showBudgetCategory('${escAttr(r.name)}')"><span class="budget-line"><span class="mm3d-icon mm3d-icon-sm" data-type="Expense" aria-hidden="true">${emojiIcon(cat?.Emoji||'💸')}</span><b>${escapeHtml(r.name)}</b><em>${budgetStatus(r)}</em></span><span class="budget-track" aria-hidden="true"><span class="budget-fill" style="width:${Math.min(100,r.percent)}%"></span></span><span class="budget-sub">ใช้ไป ${formatMoney(r.spent)} จาก ${formatMoney(r.amount)} ฿ · ${r.percent.toFixed(0)}%</span></button>`;
         };
         const budgetTodayHTML=p=>{
             if(!p.current || !p.hasDaily)return '';
@@ -13653,7 +13681,7 @@ button[class*="bg-[#00F5D4]"],button[class*="bg-[#06D6A0]"]{background:var(--rp-
             // Paid about once a cycle (rent, tuition) or tied to a bill: not everyday money unless the user says so.
             const lumpSum=({c,h})=>state.fixedCosts.some(f=>f.Category===c.Name) || (h.perCycle>0 && h.perCycle<=1);
             setText('summary-details-modal-title','งบรายหมวด');
-            $('summary-details-list').innerHTML=`<form id="budget-form" novalidate><p class="bill-note">งบต่อ 1 รอบบัญชี เว้นว่างไว้ถ้าไม่ต้องการคุมหมวดนั้น<br>ปิด “ใช้รายวัน” สำหรับก้อนใหญ่ที่จ่ายครั้งเดียว เช่น ผ่อนบ้าน ค่าเทอม</p>${history.cycles?`<button type="button" id="budget-fill-average" class="bill-button bill-full">เติมช่องว่างด้วยค่าเฉลี่ย ${history.cycles} รอบก่อน</button>`:''}${rows.map(({c,b,h},i)=>`<div class="budget-edit" data-name="${escapeHtml(c.Name)}" data-average="${Math.ceil(h.average/100)*100}"><div class="budget-edit-main"><span class="mm3d-icon mm3d-icon-sm" data-type="Expense" aria-hidden="true"><span class="mm3d-glyph">${escapeHtml(c.Emoji||'💸')}</span></span><label for="budget-amount-${i}">${escapeHtml(c.Name)}</label><input type="number" inputmode="decimal" min="0" step="any" id="budget-amount-${i}" class="retro-input" placeholder="ไม่ตั้งงบ" value="${b?b.amount:''}"></div><div class="budget-edit-meta"><span>${h.average?'เคยใช้เฉลี่ย '+formatMoney(h.average)+' ฿':'ยังไม่มีประวัติการใช้'}</span><label><input type="checkbox" ${(b?b.daily:!lumpSum({c,h}))?'checked':''}>ใช้รายวัน</label></div></div>`).join('')}<div class="budget-save"><p><span>รวมงบต่อรอบ</span><span id="budget-total"></span></p><button type="submit" class="bill-button bill-primary bill-full">บันทึกงบ</button></div></form>`;
+            $('summary-details-list').innerHTML=`<form id="budget-form" novalidate><p class="bill-note">งบต่อ 1 รอบบัญชี เว้นว่างไว้ถ้าไม่ต้องการคุมหมวดนั้น<br>ปิด “ใช้รายวัน” สำหรับก้อนใหญ่ที่จ่ายครั้งเดียว เช่น ผ่อนบ้าน ค่าเทอม</p>${history.cycles?`<button type="button" id="budget-fill-average" class="bill-button bill-full">เติมช่องว่างด้วยค่าเฉลี่ย ${history.cycles} รอบก่อน</button>`:''}${rows.map(({c,b,h},i)=>`<div class="budget-edit" data-name="${escapeHtml(c.Name)}" data-average="${Math.ceil(h.average/100)*100}"><div class="budget-edit-main"><span class="mm3d-icon mm3d-icon-sm" data-type="Expense" aria-hidden="true">${emojiIcon(c.Emoji||'💸')}</span><label for="budget-amount-${i}">${escapeHtml(c.Name)}</label><input type="number" inputmode="decimal" min="0" step="any" id="budget-amount-${i}" class="retro-input" placeholder="ไม่ตั้งงบ" value="${b?b.amount:''}"></div><div class="budget-edit-meta"><span>${h.average?'เคยใช้เฉลี่ย '+formatMoney(h.average)+' ฿':'ยังไม่มีประวัติการใช้'}</span><label><input type="checkbox" ${(b?b.daily:!lumpSum({c,h}))?'checked':''}>ใช้รายวัน</label></div></div>`).join('')}<div class="budget-save"><p><span>รวมงบต่อรอบ</span><span id="budget-total"></span></p><button type="submit" class="bill-button bill-primary bill-full">บันทึกงบ</button></div></form>`;
             const form=$('budget-form'),inputs=[...form.querySelectorAll('.budget-edit-main input')];
             const total=()=>setText('budget-total',formatMoney(inputs.reduce((s,i)=>s+Math.max(0,Number(i.value)||0),0))+' ฿');
             form.addEventListener('input',total);total();
