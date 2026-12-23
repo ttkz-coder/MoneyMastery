@@ -10315,6 +10315,35 @@ i.i3d-md{--s:30px}i.i3d-lg{--s:44px}i.i3d-xl{--s:56px}i.i3d-hero{--s:84px;displa
 .i3d-lotus{--x:0;--y:9}.i3d-cash{--x:1;--y:9}.i3d-card{--x:2;--y:9}.i3d-bank{--x:3;--y:9}.i3d-gem{--x:4;--y:9}.i3d-laptop{--x:5;--y:9}.i3d-shop{--x:6;--y:9}.i3d-box{--x:7;--y:9}.i3d-coin{--x:8;--y:9}.i3d-lifebuoy{--x:9;--y:9}
 .i3d-pig{--x:0;--y:10}
 </style>
+<style id="icon-picker-style">
+.icon-select{position:relative;min-width:0}
+.icon-select-native{position:absolute;left:0;bottom:0;width:1px;height:1px;opacity:0;pointer-events:none;border:0;padding:0}
+.icon-select-button{display:flex;align-items:center;gap:10px;text-align:left;min-height:52px!important;padding-block:7px!important;cursor:pointer}
+.icon-select-button:disabled{opacity:.6;cursor:default}
+.icon-select-button .mm3d-icon,.icon-select-button .type-icon{width:36px;height:36px;flex:none;font-size:20px;margin:0}
+.icon-select-text{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.icon-select-button.is-empty .icon-select-text{white-space:normal;line-height:1.35;font-size:14px}
+.icon-select-button>.ph-caret-down{flex:none;font-size:14px;color:var(--text-muted)}
+#icon-picker{position:fixed;inset:auto 0 0;width:100%;max-width:100%;max-height:min(80dvh,640px);margin:0;padding:0;border:1px solid var(--border-dark);border-bottom:0;border-radius:24px 24px 0 0;background:var(--card-bg);color:var(--text-main);overflow:hidden;box-shadow:0 -20px 60px rgba(0,0,0,.35)}
+#icon-picker[open]{display:flex;flex-direction:column;animation:icon-picker-in .28s cubic-bezier(.2,.9,.3,1)}
+#icon-picker::backdrop{background:rgba(5,8,25,.55)}
+@keyframes icon-picker-in{from{transform:translateY(40px);opacity:0}}
+.icon-picker-head{display:flex;align-items:center;justify-content:space-between;padding:14px 12px 10px 20px;flex:none}
+.icon-picker-head h3{font-size:18px;font-weight:700}
+#icon-picker-close{width:44px;height:44px;display:grid;place-items:center;border-radius:12px;font-size:20px;color:var(--text-muted)}
+#icon-picker-list{display:grid;grid-auto-rows:max-content;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px;padding:4px 16px calc(20px + env(safe-area-inset-bottom));overflow-y:auto;overscroll-behavior:contain}
+#icon-picker-list button{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0;min-height:104px;padding:12px 6px 10px;border:2px solid transparent;border-radius:16px;background:var(--card-alt);color:var(--text-main);font-size:13px;line-height:1.35;font-weight:600}
+#icon-picker-list button>span:last-child{flex:none;max-width:100%;overflow:hidden;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;text-align:center}
+#icon-picker-list .mm3d-icon,#icon-picker-list .type-icon{width:50px;height:50px;flex:none;font-size:28px;margin:0}
+#icon-picker-list button[aria-selected="true"]{border-color:var(--rp-accent,#6366f1)}
+#icon-picker-list button:focus-visible,#icon-picker-close:focus-visible{outline:3px solid var(--rp-focus,#6366f1);outline-offset:1px}
+#icon-picker-list .is-plain{grid-column:1/-1;min-height:48px;justify-content:center}
+/* Half-width fields on phones: give the room to the word. */
+@media(max-width:480px){.grid-cols-2 .icon-select-button{gap:6px;padding-inline:8px!important}.grid-cols-2 .icon-select-button :is(.mm3d-icon,.type-icon){width:30px;height:30px}.grid-cols-2 .icon-select-button>.ph-caret-down{font-size:12px}}
+@media(hover:hover){#icon-picker-list button:hover i.i3d,#icon-picker-list button:hover .type-icon{transform:scale(1.12)}}
+@media(min-width:768px){#icon-picker{inset:0;margin:auto;width:480px;height:fit-content;border-radius:24px;border-bottom:1px solid var(--border-dark)}}
+@media(prefers-reduced-motion:reduce){#icon-picker[open]{animation:none}}
+</style>
 <style id="reserve-card-style">
 #dashboard-page #summary-card-freecashflow{background-color:var(--card-bg)}
 #summary-free-cash-flow-cumulative{color:var(--rp-reserve)!important}
@@ -10960,6 +10989,11 @@ i.i3d-md{--s:30px}i.i3d-lg{--s:44px}i.i3d-xl{--s:56px}i.i3d-hero{--s:84px;displa
         </div>
     </div>
     
+    <dialog id="icon-picker" aria-labelledby="icon-picker-title">
+        <div class="icon-picker-head"><h3 id="icon-picker-title"></h3><button type="button" id="icon-picker-close" aria-label="ปิด"><i class="ph-bold ph-x" aria-hidden="true"></i></button></div>
+        <div id="icon-picker-list" role="listbox" aria-labelledby="icon-picker-title"></div>
+    </dialog>
+
     <!-- Toast -->
     <div id="toast" class="fixed top-6 left-1/2 -translate-x-1/2 bg-[var(--card-bg)] border-2 border-[var(--border-dark)] shadow-[4px_4px_0px_0px_var(--shadow-color)] rounded-lg px-6 py-3 z-[80] flex items-center gap-2 transition-all duration-300 opacity-0 translate-y-[-20px] pointer-events-none font-bold w-max max-w-[90%]">
         <i class="i3d i3d-ok" id="toast-icon" aria-hidden="true"></i>
@@ -11055,6 +11089,7 @@ i.i3d-md{--s:30px}i.i3d-lg{--s:44px}i.i3d-xl{--s:56px}i.i3d-hero{--s:84px;displa
         const EMOJI_MODELS = new Map('moneybag 💰 🤑|cashfly 💸|plate 🍽 🍴|coffee ☕|cart 🛒|car 🚗 🚙 🚘|taxi 🚕 🚖|house 🏠 🏡|bulb 💡|phone 📱 📲|heart ❤ ♥ 💖 💗 💓|gradcap 🎓|gift 🎁|plane ✈ 🛫 🛬|game 🎮 🕹|rice 🍚|noodle 🍜|pizza 🍕|burger 🍔|salad 🥗|cake 🍰|apple 🍎|soda 🥤|boba 🧋|beer 🍺 🍻|expense 🛍|shirt 👕 👚|shoe 👟|lipstick 💄|ring 💍|headphone 🎧|building 🏢|key 🔑 🗝|tools 🛠 🔧 🔨 ⚒ 🧰|drop 💧 💦|globe 🌐 🌍 🌎 🌏|broom 🧹|fuel ⛽|bus 🚌 🚍|train 🚆 🚇 🚊 🚉 🚈|moto 🏍 🛵|bed 🏨 🛏 🛌|family 👨‍👩‍👧‍👦 👨‍👩‍👧 👨‍👩‍👦 👪|baby 👶|granny 👵|dog 🐶 🐕|cat 🐱 🐈|hospital 🏥|pill 💊|tooth 🦷|gym 🏋|books 📚|movie 🎬|music 🎵 🎶|lotus 🙏 🪷|cash 💵 💴 💶 💷|card 💳|bank 🏦|gem 💎|laptop 💻|shop 🏪|box 📦|coin 🪙|lifebuoy 🛟|pig 🐷 🐖|invest 📈 💹 📊|reserveShield 🛡|receipt 🧾 📄 📃|briefcase 💼|target 🎯|savingSprout 🌱 🪴 🌳|tag 🏷|calendar 📅 📆 🗓|camera 📷 📸|mic 🎙 🎤|list 📋 📝|pencil ✏|gear ⚙|fire 🔥|wallet 👛|trash 🗑|moon 🌙|sun ☀ 🌞|scales ⚖|warning ⚠|ok ✅|info ℹ|search 🔍 🔎|wand 🪄'.split('|').flatMap(row => { const [model, ...emoji] = row.split(' '); return emoji.map(e => [e, model]); }));
         const emojiModel = emoji => EMOJI_MODELS.get(String(emoji ?? '').trim().replace(/\uFE0F|[\u{1F3FB}-\u{1F3FF}]|\u200D[\u2640\u2642]/gu, ''));
         const emojiIcon = emoji => { const model = emojiModel(emoji); return model ? `<i class="i3d i3d-${model}" aria-hidden="true"></i>` : `<span class="mm3d-glyph">${escapeHtml(emoji)}</span>`; };
+        const categoryOption = c => `<option value="${escapeHtml(c.Name)}" data-emoji="${escapeHtml(c.Emoji)}" data-type="${escapeHtml(c.Type)}">${escapeHtml(c.Name)}</option>`;
         const escAttr = value => escapeHtml(JSON.stringify(String(value ?? '')).slice(1,-1).replace(/'/g, "\\u0027"));
         const signedAmount = t => (t.IsDeduct ? -1 : 1) * Number(t.Amount);
         // Saving withdrawals represent direct spending from an earmarked goal in this app.
@@ -11251,6 +11286,71 @@ i.i3d-md{--s:30px}i.i3d-lg{--s:44px}i.i3d-xl{--s:56px}i.i3d-hero{--s:84px;displa
             el.querySelectorAll('.modal-cancel-btn').forEach(btn => btn.addEventListener('click', close));
         };
         ['transaction-modal', 'category-modal', 'day-details-modal', 'summary-details-modal', 'transaction-action-modal', 'bulk-edit-modal', 'goal-edit-modal', 'confirm-modal', 'slip-review-modal'].forEach(setupModal);
+
+        // -------------------------------------------------------------
+        // Icon picker: replaces the native list, which cannot show images. The <select> stays in the
+        // page and keeps the value, so forms and existing change handlers work as before.
+        // -------------------------------------------------------------
+        const selectValue = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value');
+        const pickerDialog = $('icon-picker'), pickerList = $('icon-picker-list');
+        let pickerSelect = null;
+        const optionIcon = (select, option) => {
+            if (!option?.value) return '';
+            if (select.dataset.picker === 'type') return `<span class="type-icon" data-type="${escapeHtml(option.value)}" aria-hidden="true"></span>`;
+            return `<span class="mm3d-icon" data-type="${escapeHtml(option.dataset.type || '')}" aria-hidden="true">${emojiIcon(option.dataset.emoji || '📄')}</span>`;
+        };
+        const enhanceSelect = (id, title, kind = 'category') => {
+            const select = $(id); if (!select || select.dataset.picker) return;
+            select.dataset.picker = kind;
+            const wrap = document.createElement('div'), button = document.createElement('button');
+            wrap.className = 'icon-select';
+            button.type = 'button'; button.id = id + '-button'; button.className = select.className + ' icon-select-button';
+            button.setAttribute('aria-haspopup', 'dialog');
+            select.before(wrap); wrap.append(select, button);
+            select.className = 'icon-select-native'; select.tabIndex = -1; select.setAttribute('aria-hidden', 'true');
+            const sync = () => {
+                const option = select.options[select.selectedIndex], text = option ? option.text : 'เลือก' + title;
+                button.innerHTML = `${optionIcon(select, option)}<span class="icon-select-text">${escapeHtml(text)}</span><i class="ph-bold ph-caret-down" aria-hidden="true"></i>`;
+                button.setAttribute('aria-label', `${title}: ${text}`);
+                button.classList.toggle('is-empty', !!option && !option.value);
+                button.disabled = select.disabled;
+            };
+            // Code that sets select.value directly fires no event, so follow the property itself.
+            Object.defineProperty(select, 'value', { configurable: true, get() { return selectValue.get.call(this); }, set(v) { selectValue.set.call(this, v); sync(); } });
+            new MutationObserver(sync).observe(select, { childList: true, attributes: true, attributeFilter: ['disabled'] });
+            select.addEventListener('change', sync);
+            select.form?.addEventListener('reset', () => setTimeout(sync));
+            button.addEventListener('click', () => openPicker(select, title));
+            sync();
+        };
+        const openPicker = (select, title) => {
+            pickerSelect = select;
+            $('icon-picker-title').textContent = 'เลือก' + title;
+            pickerList.innerHTML = [...select.options].map((o, i) => `<button type="button" role="option" data-index="${i}" aria-selected="${o.selected}" class="${o.value ? '' : 'is-plain'}">${optionIcon(select, o)}<span>${escapeHtml(o.text)}</span></button>`).join('');
+            pickerDialog.showModal();
+            const current = pickerList.querySelector('[aria-selected="true"]') || pickerList.firstElementChild;
+            current?.focus({ preventScroll: true }); current?.scrollIntoView({ block: 'center' });
+        };
+        pickerList.addEventListener('click', e => {
+            const item = e.target.closest('[data-index]'); if (!item || !pickerSelect) return;
+            const select = pickerSelect, changed = select.selectedIndex !== +item.dataset.index;
+            pickerDialog.close();
+            if (!changed) return;
+            select.selectedIndex = +item.dataset.index;
+            select.dispatchEvent(new Event('change', { bubbles: true }));
+        });
+        pickerList.addEventListener('keydown', e => {
+            const items = [...pickerList.children], at = items.indexOf(document.activeElement); if (at < 0) return;
+            const columns = items.filter(i => i.offsetTop === items[at].offsetTop).length;
+            const to = { ArrowRight: at + 1, ArrowLeft: at - 1, ArrowDown: at + columns, ArrowUp: at - columns, Home: 0, End: items.length - 1 }[e.key];
+            if (to === undefined) return;
+            e.preventDefault(); items[Math.max(0, Math.min(items.length - 1, to))].focus();
+        });
+        // A tap outside the sheet lands on the dialog element itself.
+        pickerDialog.addEventListener('click', e => { if (e.target === pickerDialog) pickerDialog.close(); });
+        $('icon-picker-close').addEventListener('click', () => pickerDialog.close());
+        pickerDialog.addEventListener('close', () => { const button = pickerSelect && $(pickerSelect.id + '-button'); pickerSelect = null; button?.focus({ preventScroll: true }); });
+        [['transaction-type', 'ประเภท', 'type'], ['transaction-category', 'หมวดหมู่'], ['saving-goal-select', 'เป้าหมาย'], ['bulk-edit-type', 'ประเภท', 'type'], ['bulk-edit-category', 'หมวดหมู่'], ['category-form-type', 'ประเภท', 'type']].forEach(a => enhanceSelect(...a));
 
         // -------------------------------------------------------------
         // 5. API & Utils
@@ -12337,14 +12437,15 @@ i.i3d-md{--s:30px}i.i3d-lg{--s:44px}i.i3d-xl{--s:56px}i.i3d-hero{--s:84px;displa
                     </div>`).join('') + `<div class="mt-5 border-t-2 border-[var(--border-dark)] pt-5"><h4 class="font-black text-sm mb-3">สร้างเป้าหมายใหม่</h4><input id="new-goal-name" class="retro-input w-full p-3 mb-3 font-bold" placeholder="ชื่อเป้าหมาย"><input type="number" id="new-goal-amount" class="retro-input w-full p-3 mb-3 font-mono-num font-bold" placeholder="จำนวนเงิน (บาท)"><input type="date" id="new-goal-date" class="retro-input w-full p-3 mb-4 font-mono-num font-bold"><button class="retro-btn w-full bg-[#FFD166] text-[#1E1E24] py-3.5 rounded-xl font-black uppercase shadow-[3px_3px_0_0_var(--shadow-color)]" onclick="addNewGoal()">บันทึกเป้าหมาย</button></div>`;
             } else if(state.activeSettingsPage === 'fixed') {
                  content.innerHTML = '<button type="button" class="bill-button bill-secondary bill-full" onclick="showBills()">ดูบิลในรอบนี้</button><p class="bill-note">รายการรายจ่ายจะเป็นบิลรายเดือน · วันที่ 29–31 จะปรับเป็นวันสุดท้ายในเดือนสั้น</p>' + state.fixedCosts.map(f => `<div class="retro-card bg-[var(--card-bg)] p-3 flex justify-between mb-2 border border-[var(--border-dark)]/30"><div><p class="font-bold text-[var(--text-main)]">${escapeHtml(f.Description)}</p><p class="text-[10px] font-bold text-[var(--text-muted)] uppercase font-mono-num">${formatMoney(f.Amount)} (วันที่ ${escapeHtml(f.DayOfMonth)})</p></div><button class="retro-btn bg-[#EF476F] text-white text-xs px-3 py-1.5 rounded-lg h-fit shadow-[2px_2px_0_0_var(--shadow-color)]" onclick="deleteFixed('${escAttr(f.Description)}')">ลบ</button></div>`).join('') + `<div class="mt-5 border-t-2 border-[var(--border-dark)] pt-5"><h4 class="font-black text-sm mb-3">เพิ่มรายจ่ายคงที่</h4><input id="new-fixed-desc" class="retro-input w-full p-3 mb-3 font-bold" placeholder="รายการ (เช่น ค่าเน็ต, ค่าห้อง)"><input type="number" id="new-fixed-amount" class="retro-input w-full p-3 mb-3 font-mono-num font-bold" placeholder="จำนวนเงิน (บาท)"><input type="number" id="new-fixed-day" class="retro-input w-full p-3 mb-3 font-mono-num font-bold" placeholder="วันที่ต้องจ่าย (1-31)"><select id="new-fixed-cat" class="retro-input w-full p-3 mb-4 font-bold"></select><button class="retro-btn w-full bg-[#EF476F] text-white py-3.5 rounded-xl font-black uppercase shadow-[3px_3px_0_0_var(--shadow-color)]" onclick="addNewFixed()">บันทึกรายการ</button></div>`;
-                 setTimeout(() => { const sel = $('new-fixed-cat'); if(sel) sel.innerHTML = state.categories.filter(c=>c.Type==='Expense').map(c=>`<option value="${escapeHtml(c.Name)}">${escapeHtml(c.Name)}</option>`).join(''); }, 0);
+                 setTimeout(() => { const sel = $('new-fixed-cat'); if(sel) { sel.innerHTML = state.categories.filter(c=>c.Type==='Expense').map(categoryOption).join(''); enhanceSelect('new-fixed-cat', 'หมวดหมู่'); } }, 0);
             } else if(state.activeSettingsPage === 'batch') {
                 const currentYear = new Date().getFullYear(); const yearOptions = Array.from({length: 7}, (_, i) => currentYear + i).map(y => `<option value="${y}">${y}</option>`).join('');
-                content.innerHTML = `<div class="space-y-4"><div class="grid grid-cols-2 gap-3"><select id="batch-type" class="retro-input w-full p-3 font-bold"><option value="Expense">รายจ่าย</option><option value="Income">รายรับ</option></select><select id="batch-cat" class="retro-input w-full p-3 font-bold"></select></div><input id="batch-desc" class="retro-input w-full p-3 font-bold" placeholder="คำอธิบาย (เช่น ค่าเทอม)"><input type="number" id="batch-amt" class="retro-input w-full p-3 font-mono-num font-bold" placeholder="จำนวนเงินต่อเดือน"><div class="grid grid-cols-2 gap-3"><input type="number" id="batch-day" class="retro-input w-full p-3 font-mono-num font-bold" placeholder="วันที่ (1-31)"><select id="batch-year" class="retro-input w-full p-3 font-mono-num font-bold">${yearOptions}</select></div><p class="text-xs font-bold text-[var(--text-muted)] uppercase mt-2">เลือกเดือนที่ต้องการบันทึก</p><div id="batch-months" class="grid grid-cols-3 md:grid-cols-4 gap-2 mt-1"></div><button class="retro-btn w-full bg-[#8338EC] text-white py-3.5 rounded-xl mt-4 font-black uppercase shadow-[3px_3px_0_0_var(--shadow-color)]" onclick="submitBatch()">บันทึกรายการทีละหลายเดือน</button></div>`;
+                content.innerHTML = `<div class="space-y-4"><div class="grid grid-cols-1 sm:grid-cols-2 gap-3"><select id="batch-type" class="retro-input w-full p-3 font-bold"><option value="Expense">รายจ่าย</option><option value="Income">รายรับ</option></select><select id="batch-cat" class="retro-input w-full p-3 font-bold"></select></div><input id="batch-desc" class="retro-input w-full p-3 font-bold" placeholder="คำอธิบาย (เช่น ค่าเทอม)"><input type="number" id="batch-amt" class="retro-input w-full p-3 font-mono-num font-bold" placeholder="จำนวนเงินต่อเดือน"><div class="grid grid-cols-2 gap-3"><input type="number" id="batch-day" class="retro-input w-full p-3 font-mono-num font-bold" placeholder="วันที่ (1-31)"><select id="batch-year" class="retro-input w-full p-3 font-mono-num font-bold">${yearOptions}</select></div><p class="text-xs font-bold text-[var(--text-muted)] uppercase mt-2">เลือกเดือนที่ต้องการบันทึก</p><div id="batch-months" class="grid grid-cols-3 md:grid-cols-4 gap-2 mt-1"></div><button class="retro-btn w-full bg-[#8338EC] text-white py-3.5 rounded-xl mt-4 font-black uppercase shadow-[3px_3px_0_0_var(--shadow-color)]" onclick="submitBatch()">บันทึกรายการทีละหลายเดือน</button></div>`;
                 setTimeout(() => {
                     const months = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
                     $('batch-months').innerHTML = months.map((m,i) => `<label class="retro-card bg-[var(--card-bg)] p-2 text-center text-xs font-bold cursor-pointer border border-[var(--border-dark)] hover:bg-[var(--card-alt)] transition-colors"><input type="checkbox" value="${i}" class="mb-1 block mx-auto w-4 h-4 accent-[#8338EC]"> ${m}</label>`).join('');
-                    $('batch-type').onchange = (e) => $('batch-cat').innerHTML = state.categories.filter(c=>c.Type===e.target.value).map(c=>`<option value="${escapeHtml(c.Name)}">${escapeHtml(c.Name)}</option>`).join('');
+                    enhanceSelect('batch-type', 'ประเภท', 'type'); enhanceSelect('batch-cat', 'หมวดหมู่');
+                    $('batch-type').onchange = (e) => $('batch-cat').innerHTML = state.categories.filter(c=>c.Type===e.target.value).map(categoryOption).join('');
                     $('batch-type').dispatchEvent(new Event('change'));
                 }, 0);
             }
@@ -13004,8 +13105,8 @@ i.i3d-md{--s:30px}i.i3d-lg{--s:44px}i.i3d-xl{--s:56px}i.i3d-hero{--s:84px;displa
 
         $('transaction-type').addEventListener('change', (e) => {
             const type = e.target.value; 
-            const cats = type === 'Saving' ? state.goals.map(g => ({Name: g.GoalName, Emoji: '🎯'})) : state.categories.filter(c => c.Type === type);
-            $('transaction-category').innerHTML = cats.map(c => `<option value="${escapeHtml(c.Name)}">${escapeHtml(c.Emoji)} ${escapeHtml(c.Name)}</option>`).join('')
+            const cats = type === 'Saving' ? state.goals.map(g => ({Name: g.GoalName, Emoji: '🎯', Type: 'Saving'})) : state.categories.filter(c => c.Type === type);
+            $('transaction-category').innerHTML = cats.map(categoryOption).join('')
                 || `<option value="">${type === 'Saving' ? 'ยังไม่มีเป้าหมาย เพิ่มที่ ตั้งค่า → เป้าหมาย' : 'ยังไม่มีหมวดนี้ เพิ่มที่ ตั้งค่า → หมวดหมู่'}</option>`;
             
             if (type === 'Investment' || type === 'FreeCashFlow') { 
@@ -13206,7 +13307,7 @@ i.i3d-md{--s:30px}i.i3d-lg{--s:44px}i.i3d-xl{--s:56px}i.i3d-hero{--s:84px;displa
                     const saved = state.allTransactions.filter(t => t.Type === 'Saving' && t.Category === g.GoalName)
                         .reduce((s, t) => t.IsDeduct ? s - parseFloat(t.Amount) : s + parseFloat(t.Amount), 0);
                     const target = parseFloat(g.TargetAmount);
-                    return `<option value="${escapeHtml(g.GoalName)}" data-balance="${saved}" data-target="${target}">✅ ${escapeHtml(g.GoalName)} — ${formatMoney(saved)} ฿</option>`;
+                    return `<option value="${escapeHtml(g.GoalName)}" data-balance="${saved}" data-target="${target}" data-emoji="🎯" data-type="Saving">${escapeHtml(g.GoalName)} — ${formatMoney(saved)} ฿</option>`;
                 }).join('');
                 selector.classList.remove('hidden');
                 updateGoalBalanceDisplay();
@@ -13361,8 +13462,8 @@ i.i3d-md{--s:30px}i.i3d-lg{--s:44px}i.i3d-xl{--s:56px}i.i3d-hero{--s:84px;displa
                 setTransactionConflict(false);
                 const form = $('transaction-form'); form.reset(); $('modal-title').textContent = 'แก้ไขรายการ'; $('transaction-id').value = t.ID; $('transaction-revision').value = t.Revision;
                 $('transaction-type').innerHTML = [['Expense','รายจ่าย'],['Income','รายรับ'],['Saving','ออม'],['Investment','ลงทุน'],['FreeCashFlow','ทุนสำรอง']].map(o=>`<option value="${o[0]}">${o[1]}</option>`).join(''); 
-                $('transaction-type').value = t.Type; const cats = t.Type === 'Saving' ? state.goals.map(g => ({Name: g.GoalName, Emoji: '🎯'})) : state.categories.filter(c => c.Type === t.Type);
-                $('transaction-category').innerHTML = cats.map(c => `<option value="${escapeHtml(c.Name)}">${escapeHtml(c.Emoji)} ${escapeHtml(c.Name)}</option>`).join(''); if(!cats.some(c=>c.Name===t.Category)) $('transaction-category').add(new Option(t.Category || '(ไม่ระบุหมวดหมู่)',t.Category)); $('transaction-category').value = t.Category;
+                $('transaction-type').value = t.Type; const cats = t.Type === 'Saving' ? state.goals.map(g => ({Name: g.GoalName, Emoji: '🎯', Type: 'Saving'})) : state.categories.filter(c => c.Type === t.Type);
+                $('transaction-category').innerHTML = cats.map(categoryOption).join(''); if(!cats.some(c=>c.Name===t.Category)) $('transaction-category').add(new Option(t.Category || '(ไม่ระบุหมวดหมู่)',t.Category)); $('transaction-category').value = t.Category;
                 $('transaction-amount').value = t.Amount; $('transaction-date').value = formatDateToInput(getLocalDate(t.Date)); $('transaction-description').value = t.Description;
                 $('transaction-mood').value=t.Mood || ''; $('use-saving-goal-container').classList.add('hidden'); $('saving-goal-selector').classList.add('hidden'); ui.isDeduct.checked=t.IsDeduct;
                 if (t.Type === 'Investment' || t.Type === 'FreeCashFlow' || (t.Type === 'Saving' && t.IsDeduct)) { if(ui.deductContainer) ui.deductContainer.classList.remove('hidden'); if(ui.isDeduct) ui.isDeduct.checked = t.IsDeduct; } else { if(ui.deductContainer) ui.deductContainer.classList.add('hidden'); }
@@ -13450,7 +13551,7 @@ i.i3d-md{--s:30px}i.i3d-lg{--s:44px}i.i3d-xl{--s:56px}i.i3d-hero{--s:84px;displa
         };
 
         if (ui.bulkDeleteBtn) { ui.bulkDeleteBtn.addEventListener('click', () => { const count = state.selectedTransactionIds.size; if (count === 0) return; const ids=Array.from(state.selectedTransactionIds),expectedRevisions=Object.fromEntries(ids.map(id=>[id,state.selectedTransactionRevisions.get(id)])); setText('confirm-modal-message', `ต้องการลบ ${count} รายการที่เลือกหรือไม่?`); modalControls['confirm-modal'].open(); const confirmBtn = $('confirm-modal-confirm-btn'); const newBtn = confirmBtn.cloneNode(true); confirmBtn.parentNode.replaceChild(newBtn, confirmBtn); newBtn.addEventListener('click', async () => { modalControls['confirm-modal'].close(); ui.loading.classList.remove('hidden'); try { await apiCall('bulkDeleteTransactions', { ids, expectedRevisions }); showToast(`ลบ ${count} รายการเรียบร้อยแล้ว`); state.isSelectMode = false; state.selectedTransactionIds.clear(); state.selectedTransactionRevisions.clear(); ui.bulkEditBar.classList.add('hidden'); ui.bottomNav.classList.remove('hidden'); await init(true, true); } catch(e) { ui.loading.classList.add('hidden'); showToast(e.message || 'เกิดข้อผิดพลาดในการลบหลายรายการ', 'error'); if(['REVISION_CONFLICT','REVISION_REQUIRED'].includes(e.code)) await recoverBulkRevisionConflict(); } }); }); }
-        if (ui.bulkEditBtn) { ui.bulkEditBtn.addEventListener('click', () => { const count = state.selectedTransactionIds.size; if (count === 0) return; $('bulk-edit-form').reset(); $('bulk-edit-category').innerHTML='<option value="">-- ไม่เปลี่ยนแปลง --</option>'; const typeSel = $('bulk-edit-type'); typeSel.innerHTML = '<option value="">-- ไม่เปลี่ยนแปลง --</option>' + [['Expense','รายจ่าย'],['Income','รายรับ'],['Saving','ออม'],['Investment','ลงทุน'],['FreeCashFlow','ทุนสำรอง']].map(t=>`<option value="${t[0]}">${t[1]}</option>`).join(''); typeSel.onchange = (e) => { const catSel = $('bulk-edit-category'); if (!e.target.value) { catSel.innerHTML = '<option value="">-- ไม่เปลี่ยนแปลง --</option>'; return; } const cats = e.target.value === 'Saving' ? state.goals.map(g => ({Name: g.GoalName, Emoji: '🎯'})) : state.categories.filter(c => c.Type === e.target.value); catSel.innerHTML = '<option value="">-- ไม่เปลี่ยนแปลง --</option>' + cats.map(c => `<option value="${escapeHtml(c.Name)}">${escapeHtml(c.Emoji)} ${escapeHtml(c.Name)}</option>`).join(''); }; setText('bulk-edit-modal-title', `แก้ไข ${count} รายการ`); modalControls['bulk-edit-modal'].open(); }); }
+        if (ui.bulkEditBtn) { ui.bulkEditBtn.addEventListener('click', () => { const count = state.selectedTransactionIds.size; if (count === 0) return; $('bulk-edit-form').reset(); $('bulk-edit-category').innerHTML='<option value="">-- ไม่เปลี่ยนแปลง --</option>'; const typeSel = $('bulk-edit-type'); typeSel.innerHTML = '<option value="">-- ไม่เปลี่ยนแปลง --</option>' + [['Expense','รายจ่าย'],['Income','รายรับ'],['Saving','ออม'],['Investment','ลงทุน'],['FreeCashFlow','ทุนสำรอง']].map(t=>`<option value="${t[0]}">${t[1]}</option>`).join(''); typeSel.onchange = (e) => { const catSel = $('bulk-edit-category'); if (!e.target.value) { catSel.innerHTML = '<option value="">-- ไม่เปลี่ยนแปลง --</option>'; return; } const cats = e.target.value === 'Saving' ? state.goals.map(g => ({Name: g.GoalName, Emoji: '🎯', Type: 'Saving'})) : state.categories.filter(c => c.Type === e.target.value); catSel.innerHTML = '<option value="">-- ไม่เปลี่ยนแปลง --</option>' + cats.map(categoryOption).join(''); }; setText('bulk-edit-modal-title', `แก้ไข ${count} รายการ`); modalControls['bulk-edit-modal'].open(); }); }
         if (ui.bulkEditForm) { ui.bulkEditForm.addEventListener('submit', async (e) => { e.preventDefault(); if(state.selectedTransactionIds.size===0) { showToast('กรุณาเลือกรายการจากข้อมูลล่าสุดก่อนแก้ไข', 'error');return; } const updates = {}; const type = $('bulk-edit-type').value; const category = $('bulk-edit-category').value; const desc = $('bulk-edit-description').value; if(type && !category) { showToast('กรุณาเลือกหมวดหมู่ให้ตรงกับประเภทใหม่', 'error'); return; } if (type) updates.Type = type; if (category) updates.Category = category; if (desc) updates.Description = desc; if (Object.keys(updates).length === 0) { showToast('ยังไม่ได้ระบุข้อมูลที่จะแก้ไข', 'error'); return; } modalControls['bulk-edit-modal'].close(); ui.loading.classList.remove('hidden'); try { await apiCall('bulkUpdateTransactions', { ids: Array.from(state.selectedTransactionIds), expectedRevisions:Object.fromEntries(Array.from(state.selectedTransactionIds,id=>[id,state.selectedTransactionRevisions.get(id)])), updates }); showToast('แก้ไขข้อมูลเรียบร้อยแล้ว'); state.isSelectMode = false; state.selectedTransactionIds.clear(); state.selectedTransactionRevisions.clear(); ui.bulkEditBar.classList.add('hidden'); ui.bottomNav.classList.remove('hidden'); await init(true, true); } catch(e) { ui.loading.classList.add('hidden'); showToast(e.message || 'แก้ไขรายการไม่สำเร็จ', 'error'); if(['REVISION_CONFLICT','REVISION_REQUIRED'].includes(e.code)) await recoverBulkRevisionConflict(); } }); }
 
         if (ui.filterDateStart) ui.filterDateStart.addEventListener('change', () => { routeToActivePage(); });
