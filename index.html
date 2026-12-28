@@ -10157,6 +10157,8 @@ button[class*="bg-[#00F5D4]"],button[class*="bg-[#06D6A0]"]{background:var(--rp-
 /* Page entrance: pages swing in from depth. */
 @keyframes mm3d-enter{from{opacity:0;transform:perspective(1400px) translate3d(0,26px,-90px) rotateX(7deg)}to{opacity:1;transform:none}}
 .page.active{animation:mm3d-enter .6s cubic-bezier(.2,.85,.25,1) both;transform-origin:50% 0}
+/* Swinging in magnifies the bottom of a long page; unclipped, phones widen the whole layout to fit it and stay that way. */
+#app{overflow-x:clip}
 
 /* Pointer tilt with a moving glare (desktop). */
 #dashboard-page .modern-summary>div,.mm3d-panel,.report-comparison>*{transform:perspective(900px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg));transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .3s;will-change:transform}
@@ -10385,6 +10387,7 @@ i.i3d-md{--s:30px}i.i3d-lg{--s:44px}i.i3d-xl{--s:56px}i.i3d-hero{--s:84px;displa
 .budget-save p{display:flex;justify-content:space-between;font-size:14px;font-weight:600;color:var(--text-main);margin-bottom:10px}
 @media(prefers-reduced-motion:reduce){.budget-fill{transition:none}}
 </style>
+<link rel="stylesheet" href="quest.css?v=1">
 </head>
 <body>
     <!-- App Wrapper (Handles Desktop Sidebar vs Mobile Layout) -->
@@ -10425,7 +10428,12 @@ i.i3d-md{--s:30px}i.i3d-lg{--s:44px}i.i3d-xl{--s:56px}i.i3d-hero{--s:84px;displa
                     <span class="hidden lg:block font-black uppercase tracking-wide">ทำรายการ</span>
                 </button>
                 
-                <button data-page="analytics-page" class="nav-btn flex flex-col md:flex-row items-center md:justify-start md:mt-4 w-16 md:w-full md:px-4 md:py-3 rounded-xl hover:bg-[var(--card-alt)]">
+                <button data-page="quest-page" class="nav-btn flex flex-col md:flex-row items-center md:justify-start md:mt-4 w-16 md:w-full md:px-4 md:py-3 rounded-xl hover:bg-[var(--card-alt)]">
+                    <i class="i3d i3d-game mb-1 md:mb-0 md:mr-3 lg:mr-4" aria-hidden="true"></i>
+                    <span class="text-[10px] md:text-xs font-bold uppercase tracking-wider hidden md:block lg:block">ภารกิจ</span>
+                </button>
+
+                <button data-page="analytics-page" class="nav-btn flex flex-col md:flex-row items-center md:justify-start w-16 md:w-full md:px-4 md:py-3 rounded-xl hover:bg-[var(--card-alt)]">
                     <i class="i3d i3d-pie mb-1 md:mb-0 md:mr-3 lg:mr-4" aria-hidden="true"></i>
                     <span class="text-[10px] md:text-xs font-bold uppercase tracking-wider hidden md:block lg:block">รายงานสรุป</span>
                 </button>
@@ -10544,6 +10552,7 @@ i.i3d-md{--s:30px}i.i3d-lg{--s:44px}i.i3d-xl{--s:56px}i.i3d-hero{--s:84px;displa
                         </div>
                     </div>
 
+                    <button type="button" id="quest-teaser" class="quest-teaser" hidden></button>
                     <section id="budget-panel" class="bill-panel" aria-label="งบรายหมวดของรอบบัญชี" hidden></section>
                     <section id="upcoming-bills" class="bill-panel" aria-label="บิลในรอบบัญชี" hidden></section>
 
@@ -10628,6 +10637,12 @@ i.i3d-md{--s:30px}i.i3d-lg{--s:44px}i.i3d-xl{--s:56px}i.i3d-hero{--s:84px;displa
                     <div class="max-w-4xl mx-auto">
                         <div id="transactions-list" class="space-y-3 pb-20"></div>
                     </div>
+                </div>
+
+                <!-- 🌟 QUEST PAGE 🌟 (filled by quest.js) -->
+                <div id="quest-page" class="page">
+                    <p id="quest-fallback" class="quest-fallback">กำลังโหลดหน้าภารกิจ… ถ้าค้างนาน ต่ออินเทอร์เน็ตแล้วเปิดแอปใหม่อีกครั้ง</p>
+                    <div id="quest-root" class="quest-root"></div>
                 </div>
 
                 <!-- 🌟 ANALYTICS PAGE 🌟 -->
@@ -11962,7 +11977,7 @@ i.i3d-md{--s:30px}i.i3d-lg{--s:44px}i.i3d-xl{--s:56px}i.i3d-hero{--s:84px;displa
                 if(state.activeSettingsPage) renderSettingsLists();
             }
             // Hand read-only data to the three.js layer (three-scene.js); it never writes app state.
-            window.__mmLastRender = { page: activePage.id, transactions: state.allTransactions, cycleTrans: cycleTrans || [], shown: activePage.id === 'transactions-page' ? shownTransactions : [], currentDate: state.currentDate, cycleRange: getDateRange, startDate, endDate };
+            window.__mmLastRender = { page: activePage.id, transactions: state.allTransactions, goals: state.goals, cycleTrans: cycleTrans || [], shown: activePage.id === 'transactions-page' ? shownTransactions : [], currentDate: state.currentDate, cycleRange: getDateRange, startDate, endDate };
             window.dispatchEvent(new CustomEvent('mm:render', { detail: window.__mmLastRender }));
 
             if(state.isSelectMode) {
@@ -13057,6 +13072,7 @@ i.i3d-md{--s:30px}i.i3d-lg{--s:44px}i.i3d-xl{--s:56px}i.i3d-hero{--s:84px;displa
             const titleMap = {
                 'dashboard-page': 'ภาพรวม',
                 'transactions-page': 'รายการทั้งหมด',
+                'quest-page': 'ภารกิจเก็บเงิน',
                 'analytics-page': 'รายงานสรุป',
                 'settings-page': 'การตั้งค่า'
             };
@@ -13858,10 +13874,30 @@ i.i3d-md{--s:30px}i.i3d-lg{--s:44px}i.i3d-xl{--s:56px}i.i3d-hero{--s:84px;displa
         $('report-cycle').addEventListener('change',renderReportInsights);
         $('report-trend-length').addEventListener('change',renderReportInsights);
 
+        // What the quest page (quest.js) may use from the app. Entries it saves go through the same confirmed write path.
+        window.mmApp={
+            CACHE_KEY,shortMoney,escapeHtml,showToast,chartTooltip,rangeFor:getDateRange,openDraft:openTransactionDraft,
+            openPage:id=>document.querySelector(`.nav-btn[data-page="${id}"]`)?.click(),
+            openGoalSettings:()=>{window.mmApp.openPage('settings-page');$('manage-goal-trigger').click();},
+            // Resolves to false when nothing was confirmed as saved; apiCall has already told the user why.
+            saveEntry:async (data,message)=>{
+                const goal=data.Type==='Saving'?state.goals.find(g=>g.GoalName===data.Category):null;
+                const before=goal?goalSavingsPlan(goal,state.allTransactions).percent:null;
+                ui.loading.classList.remove('hidden');
+                try { await apiCall('addTransaction',{data}); }
+                catch(e) { ui.loading.classList.add('hidden');return false; }
+                showToast(message); // Before the refresh, so a finished quest or goal milestone found there replaces it.
+                const refreshed=await init(true,true);
+                if(refreshed && goal)celebrateGoalSaving(goal.GoalName,before);
+                return true;
+            }
+        };
         init(true);
     });
     </script>
     <!-- three.js 3D layer: background, hero coin, cashflow timeline, coin stacks -->
     <script type="module" src="three-scene.js"></script>
+    <!-- Quest page: freedom days, cycle quests, egg bank, time machine, badges -->
+    <script type="module" src="quest.js?v=1"></script>
 </body>
 </html>
